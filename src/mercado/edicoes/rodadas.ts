@@ -11,6 +11,20 @@ import type { Rodada } from "../tipos";
  */
 export const RODADAS: Rodada[] = [
   {
+    semana: "2026-11-30",
+    em: "2026-11-30T11:44:52Z",
+    resultado: "ok",
+    etapas: [
+      { etapa: "acesso", estado: "ok" },
+      { etapa: "previsoes", estado: "ok", nota: "A única previsão aberta (Fed mantém em dezembro) resolve em 9 dez; nada resolveu." },
+      { etapa: "pesquisa", estado: "ok" },
+      { etapa: "edicao", estado: "ok" },
+      { etapa: "testes-bancada", estado: "ok" },
+      { etapa: "testes-otech", estado: "ok" },
+    ],
+    resumo: "Edição nova com 3 ideias (empresa pequena em dezembro, dólar, bitcoin de baixa) e a revisão de 23 nov: o repique veio, puxado pela volta do Huang.",
+  },
+  {
     semana: "2026-11-23",
     em: "2026-11-23T11:44:20Z",
     resultado: "ok",
