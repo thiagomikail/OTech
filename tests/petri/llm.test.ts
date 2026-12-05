@@ -27,17 +27,20 @@ const store = new Map<string, string>([['petriplc:apiKey', 'test-key']]);
 
 type Reply = { status: number; body: unknown };
 let script: Reply[] = [];
-const calls: { model: string; schema: boolean; key: string | null }[] = [];
+const calls: { url: string; model: string; schema: boolean; key: string | null; body: Record<string, unknown> }[] = [];
 globalThis.fetch = (async (url: string, init: RequestInit) => {
-  const model = /models\/([^:]+):/.exec(url)![1];
   const body = JSON.parse(String(init.body));
+  // Without a key of the user's own, the page asks the site's function (api/gemini.ts).
+  const viaSite = url === '/api/gemini';
   calls.push({
-    model,
-    schema: 'responseSchema' in body.generationConfig,
+    url,
+    model: viaSite ? body.model : /models\/([^:]+):/.exec(url)![1],
+    schema: viaSite ? 'schema' in body : 'responseSchema' in body.generationConfig,
     key: new Headers(init.headers).get('x-goog-api-key'),
+    body,
   });
   const next = script.shift() ?? { status: 503, body: { error: { message: 'overloaded' } } };
-  return new Response(JSON.stringify(next.body), { status: next.status });
+  return new Response(typeof next.body === 'string' ? next.body : JSON.stringify(next.body), { status: next.status });
 }) as typeof fetch;
 
 const ok = (obj: unknown): Reply => ({
@@ -109,9 +112,36 @@ await assert.rejects(
 await assert.rejects(run([]), (e: unknown) => e instanceof LlmError && e.kind === 'overloaded');
 assert.equal(calls.length, MODEL_CHAIN.length * 2);
 
-// 8. No key.
+// 8. No key of the user's own: the site's function, which keeps the site key on the server.
 store.delete('petriplc:apiKey');
-await assert.rejects(run([ok({})]), (e: unknown) => e instanceof LlmError && e.kind === 'no-key');
+r = await run([ok({ reply: 'f' })]);
+assert.deepEqual(r, { data: { reply: 'f' }, model: MODEL_CHAIN[0] });
+assert.equal(calls[0].url, '/api/gemini');
+assert.equal(calls[0].key, null, 'no key leaves the browser');
+assert.deepEqual([calls[0].body.task, calls[0].body.system, calls[0].body.turns], ['petri', 's', req.turns]);
+
+// 8b. No function here (vite dev, a static preview: a 404 page) → no key.
+await assert.rejects(run([{ status: 404, body: '<!doctype html><p>Not found</p>' }]), (e: unknown) => e instanceof LlmError && e.kind === 'no-key');
+assert.equal(calls.length, 1);
+
+// 8c. The function has no key configured → no key.
+await assert.rejects(
+  run([{ status: 503, body: { error: { message: 'The site assistant has no key configured.' }, noKey: true } }]),
+  (e: unknown) => e instanceof LlmError && e.kind === 'no-key',
+);
+
+// 8d. The function gave up waiting on a model → the next model, not the same one again.
+r = await run([{ status: 504, body: { error: { message: 'no answer in time' } } }, ok({ reply: 'g' })]);
+assert.equal(r.model, MODEL_CHAIN[1]);
+assert.equal(calls.length, 2);
+
+// 8e. Schema refused through the function → same model again, without the schema.
+r = await run([{ status: 400, body: { error: { message: 'response_schema rejected by this model' } } }, ok({ reply: 'h' })]);
+assert.equal(r.model, MODEL_CHAIN[0]);
+assert.deepEqual(
+  calls.map((c) => c.schema),
+  [true, false],
+);
 store.set('petriplc:apiKey', 'test-key');
 
 // Answer normalization: sloppy ids, C-style guards, a tag typed with an accent and a space

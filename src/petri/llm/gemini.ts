@@ -6,13 +6,14 @@
  * just hang instead of failing. So every call has a deadline, one retry, and
  * a chain of models — first to answer wins.
  *
- * The key comes from VITE_GOOGLE_API_KEY (the same one the FMEA uses) or from
- * a key the user pasted, kept only in this browser. Either way it ships to
- * the browser: fine for a prototype, and the first thing to move behind a
- * server function if this becomes a product.
+ * Two ways to reach Gemini. With a key the user pasted (kept only in this
+ * browser), the browser calls Google directly with it. Without one, it goes
+ * through the site's function, /api/gemini (api/gemini.ts), which holds the
+ * site's key on the server — the site key never reaches the browser.
  */
 
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+const PROXY = '/api/gemini';
 
 /** In order of preference; same family the Bancada app runs in production. */
 export const MODEL_CHAIN = ['gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-2.5-flash'];
@@ -63,18 +64,17 @@ export function setOwnKey(key: string) {
   }
 }
 
-export function siteKey(): string {
-  const key = cleanKey((import.meta.env?.VITE_GOOGLE_API_KEY as string | undefined) ?? '');
-  return key && key !== 'your_google_api_key_here' ? key : '';
-}
+/**
+ * Whether this build has the site's assistant (/api/gemini). `vite dev` has no
+ * functions; run `vercel dev` to have them locally.
+ */
+export const siteAssistant = () => !import.meta.env?.DEV;
 
 /** Enough of a key to tell which one is in use, never enough to use it. */
 export const keyFingerprint = (key: string) => `${key.slice(0, 4)}…${key.slice(-4)} (${key.length})`;
 
 /** Google API keys look like AIza + 35 characters. */
 export const looksLikeGoogleKey = (key: string) => /^AIza[\w-]{35}$/.test(key);
-
-export const apiKey = () => ownKey() || siteKey();
 
 export interface Turn {
   role: 'user' | 'model';
@@ -121,8 +121,9 @@ interface GeminiPart {
 }
 
 export async function generateJson(req: JsonRequest): Promise<{ data: unknown; model: string }> {
-  const key = apiKey();
-  if (!key) throw new LlmError('no-key', 'No Google API key configured.');
+  // The user's own key goes straight to Google; without one, the site's function.
+  const key = ownKey();
+  const viaSite = !key;
 
   const errors: string[] = [];
   let sawQuota = false;
@@ -151,12 +152,26 @@ export async function generateJson(req: JsonRequest): Promise<{ data: unknown; m
             ...(useSchema ? { responseSchema: req.schema } : {}),
           },
         };
-        const res = await fetch(`${API_BASE}/models/${model}:generateContent`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify(body),
-          signal: controller.signal,
-        });
+        const res = viaSite
+          ? await fetch(PROXY, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                task: 'petri',
+                model,
+                system: req.system,
+                ...(useSchema ? { schema: req.schema } : {}),
+                turns: req.turns,
+                temperature: req.temperature ?? 0.2,
+              }),
+              signal: controller.signal,
+            })
+          : await fetch(`${API_BASE}/models/${model}:generateContent`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+              body: JSON.stringify(body),
+              signal: controller.signal,
+            });
 
         if (res.ok) {
           const json = await res.json();
@@ -178,8 +193,14 @@ export async function generateJson(req: JsonRequest): Promise<{ data: unknown; m
         }
 
         const detail = await res.json().catch(() => null);
+        // No JSON: there is no /api/gemini here (vite dev, a static preview).
+        if (viaSite && !detail) throw new LlmError('no-key', 'The site assistant is not available here.');
+        if (viaSite && detail?.noKey) throw new LlmError('no-key', detail.error?.message ?? 'The site assistant has no key configured.');
         const msg: string = detail?.error?.message ?? `HTTP ${res.status}`;
         errors.push(`${model}: ${res.status} ${msg.slice(0, 160)}`);
+
+        // The function already waited as long as it can: the next model, not the same one again.
+        if (viaSite && res.status === 504) break;
 
         if (res.status === 400 && /api key/i.test(msg)) throw new LlmError('auth', msg);
         // A 403 can be about one model the key may not use, not the key itself: try the next model.

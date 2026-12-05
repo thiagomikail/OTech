@@ -146,6 +146,41 @@ await check('chat: Gemini answer becomes the net, failures offer a retry', async
   await page.context().close();
 });
 
+await check('chat without a key of your own: the site function, never Google from the page', async () => {
+  const page = await freshPage();
+  const google = [];
+  await page.route('https://generativelanguage.googleapis.com/**', (route) => {
+    google.push(route.request().url());
+    return route.abort();
+  });
+  const seen = [];
+  const net = {
+    name: 'Lamp',
+    inputs: [{ name: 'button', description: '', kind: 'button' }],
+    outputs: [{ name: 'lamp', description: '' }],
+    places: [
+      { id: 'P1', name: 'Off', tokens: 1, actions: [] },
+      { id: 'P2', name: 'On', tokens: 0, actions: ['lamp'] },
+    ],
+    transitions: [{ id: 'T1', name: 'Switch on', guard: 'button', delayMs: 0, priority: 1 }],
+    arcs: [{ from: 'P1', to: 'T1' }, { from: 'T1', to: 'P2' }],
+  };
+  // As api/gemini.ts answers: Gemini's own shape.
+  await page.route('**/api/gemini', (route) => {
+    seen.push({ body: JSON.parse(route.request().postData()), headers: route.request().headers() });
+    const text = JSON.stringify({ reply: 'Done.', net });
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }) });
+  });
+  await page.fill('[data-testid="chat-input"]', 'A lamp with a button');
+  await page.press('[data-testid="chat-input"]', 'Enter');
+  await page.waitForSelector('[data-node="T1"]');
+  assert.deepEqual(await nodes(page), ['P1', 'P2', 'T1']);
+  assert.equal(google.length, 0, 'the page never calls Google itself');
+  assert.equal(seen[0].body.task, 'petri');
+  assert.ok(!('x-goog-api-key' in seen[0].headers) && !JSON.stringify(seen[0].body).includes('AIza'), 'no key leaves the page');
+  await page.context().close();
+});
+
 await check('edit: add, connect, rename, undo, persist', async () => {
   const page = await freshPage();
   await page.click('[data-testid="example-drill"]');
@@ -196,6 +231,9 @@ await check('home page opens every app', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(String(e)));
+  // vite preview serves vercel.json's headers: nothing may trip the Content-Security-Policy.
+  const csp = [];
+  page.on('console', (m) => m.type() === 'error' && /Content Security Policy/i.test(m.text()) && csp.push(m.text()));
   await page.goto(ROOT);
   await page.click('[data-testid="home-petri"]');
   await page.waitForSelector('[data-testid="net-canvas"]');
@@ -205,6 +243,7 @@ await check('home page opens every app', async () => {
   await page.goto(ROOT);
   await page.click('[data-testid="home-yield"]');
   await page.waitForSelector('[data-testid="yield-tab-combustion"]');
+  assert.deepEqual(csp, [], 'no Content-Security-Policy violation');
   await ctx.close();
 });
 

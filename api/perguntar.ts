@@ -14,8 +14,8 @@
  *
  * Não é um proxy do Gemini: pergunta fora do assunto não chega nele, a
  * instrução manda recusar o resto, e há teto por visitante e no total.
- * A chave (`GOOGLE_API_KEY`, ou a `VITE_GOOGLE_API_KEY` que já existe) fica
- * no servidor.
+ * A chave (`GOOGLE_API_KEY`) fica no servidor — nunca numa variável `VITE_`,
+ * que o Vite copia pro JavaScript público.
  */
 
 export type Base = {
@@ -100,6 +100,20 @@ function cabe(chave: string, porMinuto: number, porDia: number, agora = Date.now
 
 // ── a base, uma vez por instância
 
+/**
+ * De onde ler a base: deste deploy. O host do pedido só vale se for um dos
+ * endereços que a Vercel deu a ele (VERCEL_URL, VERCEL_BRANCH_URL,
+ * VERCEL_PROJECT_PRODUCTION_URL); fora disso, o de produção — a base, e com
+ * ela a instrução do Gemini, nunca vem de um host escolhido por quem pede.
+ * Sem essas variáveis (testes, outro servidor), o do pedido.
+ */
+export function origemDaBase(url: URL, env: Record<string, string | undefined> = process.env): string {
+  const hosts = [env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL].filter((h): h is string => Boolean(h));
+  if (!hosts.length || hosts.includes(url.host)) return url.origin;
+  return `https://${env.VERCEL_PROJECT_PRODUCTION_URL ?? hosts[0]}`;
+}
+
+
 let indice: Promise<Indice> | null = null;
 function base(origem: string) {
   indice ??= fetch(`${origem}/mercado/base.json`, { signal: AbortSignal.timeout(5000) })
@@ -166,7 +180,7 @@ export async function POST(request: Request) {
 
   let ind: Indice;
   try {
-    ind = await base(url.origin);
+    ind = await base(origemDaBase(url));
   } catch {
     return erro('A caixa de perguntas está fora do ar agora.', 503);
   }
@@ -176,7 +190,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || '?';
   if (!cabe(`ip:${ip}`, 4, 40) || !cabe('*', 20, 300)) return erro('Muitas perguntas seguidas. Espere um minuto e tente de novo.', 429);
 
-  const chave = (process.env.GOOGLE_API_KEY ?? process.env.VITE_GOOGLE_API_KEY ?? '').trim();
+  const chave = (process.env.GOOGLE_API_KEY ?? '').trim();
   if (!chave) return erro('A caixa de perguntas está sem chave agora.', 503);
 
   try {

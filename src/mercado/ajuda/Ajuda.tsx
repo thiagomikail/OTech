@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link2, Search } from 'lucide-react';
 import { type Bloco, GLOSSARIO, ajudaDe } from '../ajuda';
 import Topo from '../components/Topo';
+import { hrefSeguro } from '../link';
 import Perguntar from './Perguntar';
 
 /** `**negrito**`, `[texto](https://…)`, `[texto](#pergunta)` e `` `código` `` — a marcação de `src/mercado/ajuda.ts`. */
@@ -19,11 +20,14 @@ export function Texto({ s }: { s: string }) {
           );
         const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (link) {
-          const fora = !link[2].startsWith('#');
+          // A resposta da caixa de perguntas também passa por aqui: link só pra endereço seguro.
+          const href = hrefSeguro(link[2]);
+          if (!href) return <Fragment key={i}>{link[1]}</Fragment>;
+          const fora = !href.startsWith('#');
           return (
             <a
               key={i}
-              href={link[2]}
+              href={href}
               {...(fora ? { target: '_blank', rel: 'noreferrer' } : {})}
               className="text-accent underline decoration-dotted underline-offset-2 hover:text-accent-hover"
             >

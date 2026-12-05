@@ -55,7 +55,7 @@ cd ot-workbench
 # Install dependencies
 npm install
 
-# Configure your Google AI API key
+# Configure your Google AI API key (server-only, never VITE_)
 cp .env.example .env.local
 # Edit .env.local and add your key from https://aistudio.google.com/apikey
 
@@ -63,7 +63,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:5173](http://localhost:5173) in your browser. `vite dev` has no `/api`, so the AI
+features (FMEA, PetriPLC's assistant without a pasted key, Mercado's question box) need the Vercel Functions:
+run `vercel dev` instead to have them locally.
 
 ## Tech Stack
 
@@ -72,7 +74,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 | Frontend | React 18 + TypeScript |
 | Build | Vite 5 |
 | Styling | Tailwind CSS 4 |
-| AI | Google Gemini API (direct fetch, no SDK dependency) |
+| AI | Google Gemini API through a Vercel Function, `api/gemini.ts` (plain fetch, no SDK; the key stays on the server) |
 | Document Parsing | Mammoth.js |
 
 ## Project Structure
@@ -111,10 +113,12 @@ The generated code runs the simulator's exact scan algorithm (consume at once,
 produce at the end of the scan, priority order). Places that provably never
 hold more than one token become `BOOL`, the rest `INT`.
 
-Four examples work without an API key. The key is the same
-`VITE_GOOGLE_API_KEY`; a user can also paste their own key, kept only in their
-browser. Like the FMEA, the key reaches the browser — move the Gemini call
-behind a server function before this becomes a product.
+Four examples work without an API key. The assistant goes through
+`api/gemini.ts`, which holds the site's `GOOGLE_API_KEY` on the server and only
+accepts PetriPLC's own system prompt and schema (checked by hash — change
+`src/petri/llm/prompt.ts` and `npm run test:gemini` tells you to update
+`PETRI_SYSTEM_SHA256`/`PETRI_SCHEMA_SHA256`). A user can also paste their own
+key, kept only in their browser, which then calls Google directly.
 
 ```bash
 npm run dev            # then open http://localhost:5173/petri/
@@ -235,8 +239,19 @@ the same period. On paper: nothing here places an order.
 
 | Variable | Description |
 |----------|-------------|
-| `VITE_GOOGLE_API_KEY` | Google AI Studio API key for Gemini (FMEA and PetriPLC). Bundled into the page by Vite. |
-| `GOOGLE_API_KEY` | Optional, server-only key for Mercado's question box (`api/perguntar.ts`). Without it the function falls back to `VITE_GOOGLE_API_KEY`. |
+| `GOOGLE_API_KEY` | Server-only Google AI Studio key for Gemini, read by the Vercel Functions: `api/gemini.ts` (FMEA, PetriPLC) and `api/perguntar.ts` (Mercado's question box). Never name it `VITE_…`: Vite copies `VITE_` variables into the public JavaScript, and the build now fails if a key's value shows up in the bundle. |
+
+## Security
+
+- **Keys stay on the server.** The browser talks to `/api/gemini` and `/api/perguntar`; only they read
+  `GOOGLE_API_KEY`. Both refuse other sites' pages, cap sizes, and limit requests per visitor and in total (in
+  memory, per instance — set a quota on the key in Google Cloud for the real ceiling).
+- **Headers** (`vercel.json`): Content-Security-Policy (scripts only from this site; the browser may only call
+  this site and Google's Gemini endpoint, for a key a user pasted into PetriPLC), no framing, `nosniff`, a strict
+  referrer policy and no camera, microphone or location.
+- **Generated PLC code**: no text from a net (names, descriptions — which can come from a shared file or from the
+  assistant) can end a comment and become code; `tests/petri/codegen-injection.test.ts` checks every dialect.
+- **Links**: only `#`, `/`, `http(s)` and `mailto` links are rendered from the AI's answers and the editions.
 
 ## License
 

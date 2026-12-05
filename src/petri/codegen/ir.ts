@@ -339,12 +339,16 @@ export function timeLiteral(ms: number): string {
   return `T#${parts.join('')}`;
 }
 
-/** Text that goes inside a comment must not close it. */
-export const safeComment = (s: string) =>
-  s
-    .replace(/\*\)/g, '* )')
-    .replace(/\(\*/g, '( *')
-    .replace(/[\r\n]+/g, ' ');
+/**
+ * Text on one line, whatever it holds. Names and descriptions come from the
+ * assistant or from a .json file someone shared: a line break in them would
+ * end a `//` comment, and what follows would compile as code. Every break an
+ * editor or a PLC IDE may honor goes, not just \r and \n.
+ */
+export const oneLine = (s: string) => s.replace(/[\r\n\u000b\u000c\u0085\u2028\u2029]+/g, ' ');
+
+/** Text that goes inside a comment must not close it, nor leave its line. */
+export const safeComment = (s: string) => oneLine(s.replace(/\*\)/g, '* )').replace(/\(\*/g, '( *'));
 
 export const sanitizeFbName = (raw: string) => {
   const base = toIdent(raw || 'FB_PetriNet', 'FB');

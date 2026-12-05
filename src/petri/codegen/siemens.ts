@@ -1,5 +1,5 @@
 import { GROUP_TITLE, initText, inputDecls, localGroups, outputDecls } from './iec';
-import { timeLiteral, type Decl, type Program } from './ir';
+import { oneLine, timeLiteral, type Decl, type Program } from './ir';
 import { headerLines, printStmts, sections, type StStyle } from './st';
 
 /**
@@ -7,7 +7,7 @@ import { headerLines, printStmts, sections, type StStyle } from './st';
  * external file", then "Generate blocks from source". Optimized FB, local
  * variables with #, multi-instance TON_TIME timers.
  */
-const lineComment = (text: string) => `// ${text.replace(/[\r\n]+/g, ' ')}`;
+const lineComment = (text: string) => `// ${oneLine(text)}`;
 
 export const SIEMENS_SCL: StStyle = {
   ref: (n) => `#${n}`,
@@ -46,7 +46,7 @@ export function printSiemens(prog: Program): string {
     `FUNCTION_BLOCK "${prog.fbName}"`,
     "{ S7_Optimized_Access := 'TRUE' }",
     'VERSION : 0.1',
-    ...headerLines(prog, 'siemens').map((l) => `//${l ? ` ${l}` : ''}`),
+    ...headerLines(prog, 'siemens').map((l) => `//${l ? ` ${oneLine(l)}` : ''}`),
     '   VAR_INPUT ',
     ...declLines(inputDecls(prog)),
     '   END_VAR',

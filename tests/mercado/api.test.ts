@@ -12,7 +12,7 @@
  *   npm run test:mercado
  */
 import { GET } from '../../api/precos';
-import { POST, type Base, buscar as buscarNaFuncao, indexar, montarPrompt as promptDaFuncao } from '../../api/perguntar';
+import { POST, type Base, buscar as buscarNaFuncao, indexar, montarPrompt as promptDaFuncao, origemDaBase } from '../../api/perguntar';
 import { EDICOES } from '../../src/mercado/edicoes';
 import { RODADAS } from '../../src/mercado/edicoes/rodadas';
 import { MARCADOR_FORA, buscar, foraDoAssunto, montarBusca, montarPrompt, pacoteDaBase } from '../../src/mercado/perguntas';
@@ -147,6 +147,14 @@ ok(seguidas.join() === '200,200,200,200,429', `perguntar: four a minute per visi
 
 delete process.env.GOOGLE_API_KEY;
 ok((await perguntar({ pergunta: 'o que é o VIX?' })).status === 503, 'perguntar: no key: 503, not a crash');
+process.env.VITE_GOOGLE_API_KEY = 'chave-publica';
+ok((await perguntar({ pergunta: 'o que é o VIX?' })).status === 503, 'perguntar: a VITE_ key is never used (Vite would have made it public)');
+delete process.env.VITE_GOOGLE_API_KEY;
+
+const vercel = { VERCEL_URL: 'otech-abc123.vercel.app', VERCEL_PROJECT_PRODUCTION_URL: 'otechnology.vercel.app' };
+ok(origemDaBase(new URL('https://otech-abc123.vercel.app/api/perguntar'), vercel) === 'https://otech-abc123.vercel.app', 'perguntar: the base comes from this deployment');
+ok(origemDaBase(new URL('https://evil.example/api/perguntar'), vercel) === 'https://otechnology.vercel.app', 'perguntar: never from a host the request picked');
+ok(origemDaBase(new URL('https://otech.test/api/perguntar'), {}) === 'https://otech.test', 'perguntar: off Vercel, the request host');
 
 console.log(failures ? `\n${failures} failure(s).` : '\nThe functions behave.');
 process.exit(failures ? 1 : 0);

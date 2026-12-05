@@ -1,7 +1,7 @@
 import { KeyRound, RotateCcw, Square, Trash2, Undo2 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { t } from '../strings';
-import { apiKey } from '../llm/gemini';
+import { ownKey, siteAssistant } from '../llm/gemini';
 import { examples } from '../model/examples';
 import { useActions } from '../state/actions';
 import { newId, useStore, type ChatMessage } from '../state/store';
@@ -21,7 +21,7 @@ export default function ChatPanel({ onOpenKey }: { onOpenKey: () => void }) {
   const [draft, setDraft] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
   const hasNet = state.net.places.length + state.net.transitions.length > 0;
-  const hasKey = Boolean(apiKey());
+  const hasKey = Boolean(ownKey()) || siteAssistant();
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });

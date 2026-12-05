@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { type Desfecho, niveis, valorNoVencimento } from '../desfecho';
 import { corDoRetorno, diaComSemana, diaCurto, pct, preco } from '../formato';
+import { hrefSeguro } from '../link';
 import { type Ideia, type IdeiaOpcao, type IdeiaPreco, type IdeiaPrevisao, NOME_BASE, NOME_INSTRUMENTO } from '../tipos';
 
 const MOTIVO = { alvo: 'Bateu o alvo', stop: 'Saiu no stop', prazo: 'Venceu', resolvida: 'Resolveu' } as const;
@@ -242,9 +243,9 @@ export default function CartaoIdeia({ ideia, d, spy, semana, carregando }: { ide
               <li key={i} className="text-[14px] leading-relaxed">
                 <span className="mr-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-ink-3">{NOME_BASE[b.tipo]}</span>
                 {b.texto}
-                {b.fonte && (
+                {b.fonte && hrefSeguro(b.fonte.url) && (
                   <a
-                    href={b.fonte.url}
+                    href={hrefSeguro(b.fonte.url)!}
                     target="_blank"
                     rel="noreferrer"
                     className="ml-1.5 inline-flex items-center gap-0.5 text-accent underline decoration-dotted underline-offset-2 hover:text-accent-hover"

@@ -1,4 +1,4 @@
-import type { Program } from './ir';
+import { oneLine, type Program } from './ir';
 import { headerLines, printStmts, sections, type StStyle } from './st';
 
 /**
@@ -13,7 +13,7 @@ export const ROCKWELL_ST: StStyle = {
   falseLit: '0',
   timerDone: (t) => `${t}.DN`,
   timerCall: (t, input, pt) => [`${t}.PRE := ${pt};`, `${t}.TimerEnable := ${input};`, `TONR(${t});`],
-  comment: (text) => `// ${text.replace(/[\r\n]+/g, ' ')}`,
+  comment: (text) => `// ${oneLine(text)}`,
   indent: '    ',
 };
 
@@ -41,11 +41,12 @@ export function printRockwell(prog: Program): string {
   const sec = sections(prog);
   const wName = Math.max(u.head[0].length, ...prog.decls.map((d) => d.name.length));
   const wType = Math.max(u.head[1].length, ...prog.decls.map((d) => TYPE[d.type].length));
-  const row = (a: string, b: string, c: string) => `//   ${a.padEnd(wName)}  ${b.padEnd(wType)}  ${c}`.trimEnd();
+  // One line per tag: a description with a line break must not spill out of the comment as code.
+  const row = (a: string, b: string, c: string) => oneLine(`//   ${a.padEnd(wName)}  ${b.padEnd(wType)}  ${c}`).trimEnd();
 
   const lines = [
     '// ' + '='.repeat(76),
-    ...headerLines(prog, 'rockwell').map((l) => `//${l ? ` ${l}` : ''}`),
+    ...headerLines(prog, 'rockwell').map((l) => `//${l ? ` ${oneLine(l)}` : ''}`),
     '//',
     `// ${u.title}`,
     `// ${u.io}`,

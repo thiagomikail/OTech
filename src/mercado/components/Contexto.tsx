@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { diaComSemana, diaCurto } from '../formato';
+import { hrefSeguro } from '../link';
 import type { Aposta, Compromisso, Edicao, Projeto } from '../tipos';
 
 const link = 'inline-flex items-center gap-0.5 text-accent underline decoration-dotted underline-offset-2 hover:text-accent-hover';
@@ -73,10 +74,14 @@ export function Apostas({ itens }: { itens: Aposta[] }) {
             )}
             {a.leitura} <span className="font-mono text-[11px] uppercase text-ink-3">{a.casa}</span>
             {a.fonte.nome !== a.casa && ' via'}{' '}
-            <a href={a.fonte.url} target="_blank" rel="noreferrer" className={link}>
-              {a.fonte.nome}
-              <ExternalLink size={11} aria-hidden />
-            </a>
+            {hrefSeguro(a.fonte.url) ? (
+              <a href={hrefSeguro(a.fonte.url)!} target="_blank" rel="noreferrer" className={link}>
+                {a.fonte.nome}
+                <ExternalLink size={11} aria-hidden />
+              </a>
+            ) : (
+              a.fonte.nome
+            )}
           </p>
         </li>
       ))}
@@ -97,8 +102,8 @@ export function Congresso({ itens }: { itens: Projeto[] }) {
           <p className="mt-1 text-[14px] leading-snug text-ink-2">
             <span className="mr-1.5 font-mono text-[11px] uppercase text-ink-3">Mexe com</span>
             {p.afeta}
-            {p.fonte && (
-              <a href={p.fonte.url} target="_blank" rel="noreferrer" className={`ml-1.5 ${link}`}>
+            {p.fonte && hrefSeguro(p.fonte.url) && (
+              <a href={hrefSeguro(p.fonte.url)!} target="_blank" rel="noreferrer" className={`ml-1.5 ${link}`}>
                 {p.fonte.nome}
                 <ExternalLink size={11} aria-hidden />
               </a>

@@ -1,11 +1,11 @@
 import { KeyRound, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { t } from '../strings';
-import { keyFingerprint, looksLikeGoogleKey, ownKey, setOwnKey, siteKey } from '../llm/gemini';
+import { keyFingerprint, ownKey, setOwnKey, siteAssistant } from '../llm/gemini';
 
 export default function KeyDialog({ onClose }: { onClose: () => void }) {
   const [draft, setDraft] = useState(ownKey());
-  const hasSite = Boolean(siteKey());
+  const hasSite = siteAssistant();
   const hasOwn = Boolean(ownKey());
 
   useEffect(() => {
@@ -46,14 +46,6 @@ export default function KeyDialog({ onClose }: { onClose: () => void }) {
             />
             {t(hasSite ? 'key.site' : 'key.noSite')}
           </p>
-          {hasSite && (
-            <p className="-mt-2 mb-3 font-mono text-[12px] text-ink-2" data-testid="key-site-fingerprint">
-              {t('key.fingerprint', { fp: keyFingerprint(siteKey()) })}
-              {!looksLikeGoogleKey(siteKey()) && (
-                <span className="block font-sans text-orange-ink">{t('key.badShape')}</span>
-              )}
-            </p>
-          )}
           <label className="block">
             <span className="mb-1 block text-[11px] font-bold uppercase tracking-[0.08em] text-ink-2">
               {t('key.own')}
