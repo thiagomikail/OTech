@@ -11,6 +11,20 @@ import type { Rodada } from "../tipos";
  */
 export const RODADAS: Rodada[] = [
   {
+    semana: "2026-12-07",
+    em: "2026-12-07T11:44:38Z",
+    resultado: "ok",
+    etapas: [
+      { etapa: "acesso", estado: "ok" },
+      { etapa: "previsoes", estado: "ok", nota: "A única previsão aberta (Fed mantém em dezembro) resolve quarta, 9 dez; nada resolveu ainda." },
+      { etapa: "pesquisa", estado: "ok" },
+      { etapa: "edicao", estado: "ok" },
+      { etapa: "testes-bancada", estado: "ok" },
+      { etapa: "testes-otech", estado: "ok" },
+    ],
+    resumo: "Edição nova com 3 ideias (ouro, seguro curto no S&P pra semana do Fed, trava de baixa na Oracle) e a revisão de 30 nov: bitcoin de baixa no alvo.",
+  },
+  {
     semana: "2026-11-30",
     em: "2026-11-30T11:44:52Z",
     resultado: "ok",
