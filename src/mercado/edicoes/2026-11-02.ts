@@ -173,6 +173,7 @@ export const edicao: Edicao = {
       url: "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec",
       lado: "Fed mantém o juro",
       preco: 0.24,
+      resolucao: { ganhou: false, em: "2026-12-09", nota: "O Fed subiu 0,25, pra 4–4,25%, por 12 a 0." },
       titulo: "O Fed não sobe em dezembro",
       tese:
         "O mercado dá de 75% a 82% pra alta de juro em 9 dez. Acho exagero: o núcleo da inflação está em 2,6% e o emprego está esfriando rápido. Até lá saem dois relatórios de emprego e uma inflação. Aposta pequena e contrária.",

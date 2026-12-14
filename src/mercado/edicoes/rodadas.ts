@@ -11,6 +11,20 @@ import type { Rodada } from "../tipos";
  */
 export const RODADAS: Rodada[] = [
   {
+    semana: "2026-12-14",
+    em: "2026-12-14T11:43:55Z",
+    resultado: "ok",
+    etapas: [
+      { etapa: "acesso", estado: "ok" },
+      { etapa: "previsoes", estado: "ok", nota: "Resolvida: 'Fed mantém em dezembro' (2 nov) perdeu — o Fed subiu em 9 dez." },
+      { etapa: "pesquisa", estado: "ok" },
+      { etapa: "edicao", estado: "ok" },
+      { etapa: "testes-bancada", estado: "ok" },
+      { etapa: "testes-otech", estado: "ok" },
+    ],
+    resumo: "Edição nova com 3 ideias (Broadcom, título longo, companhia aérea) e a primeira previsão resolvida: a aposta contra a alta do Fed perdeu.",
+  },
+  {
     semana: "2026-12-07",
     em: "2026-12-07T11:44:38Z",
     resultado: "ok",
