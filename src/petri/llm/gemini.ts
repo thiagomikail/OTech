@@ -6,10 +6,10 @@
  * just hang instead of failing. So every call has a deadline, one retry, and
  * a chain of models — first to answer wins.
  *
- * The key comes from VITE_GOOGLE_API_KEY (the same one the FMEA uses) or from
- * a key the user pasted, kept only in this browser. Either way it ships to
- * the browser: fine for a prototype, and the first thing to move behind a
- * server function if this becomes a product.
+ * Two ways in. By default the call goes to the site's own function
+ * (api/gemini.ts), which holds the site's key: the browser never sees it.
+ * A key the user pasted, kept only in this browser, goes straight to Google
+ * instead, with the model chain below.
  */
 
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
@@ -63,10 +63,8 @@ export function setOwnKey(key: string) {
   }
 }
 
-export function siteKey(): string {
-  const key = cleanKey((import.meta.env?.VITE_GOOGLE_API_KEY as string | undefined) ?? '');
-  return key && key !== 'your_google_api_key_here' ? key : '';
-}
+/** The site's own key lives on the server; the page only knows it is there. */
+export const SITE_RELAY = '/api/gemini';
 
 /** Enough of a key to tell which one is in use, never enough to use it. */
 export const keyFingerprint = (key: string) => `${key.slice(0, 4)}…${key.slice(-4)} (${key.length})`;
@@ -74,7 +72,7 @@ export const keyFingerprint = (key: string) => `${key.slice(0, 4)}…${key.slice
 /** Google API keys look like AIza + 35 characters. */
 export const looksLikeGoogleKey = (key: string) => /^AIza[\w-]{35}$/.test(key);
 
-export const apiKey = () => ownKey() || siteKey();
+export const apiKey = () => ownKey();
 
 export interface Turn {
   role: 'user' | 'model';
@@ -120,9 +118,46 @@ interface GeminiPart {
   thought?: boolean;
 }
 
+/** No key of the user's own: the site's function calls Gemini with the site's key. */
+async function viaSite(req: JsonRequest): Promise<{ data: unknown; model: string }> {
+  if (req.signal?.aborted) throw new LlmError('aborted', 'Cancelled.');
+  req.onAttempt?.('site');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const relay = () => controller.abort();
+  req.signal?.addEventListener('abort', relay);
+  try {
+    const res = await fetch(SITE_RELAY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ app: 'petri', system: req.system, turns: req.turns, schema: req.schema, temperature: req.temperature ?? 0.2 }),
+      signal: controller.signal,
+    });
+    const body = await res.json().catch(() => null);
+    if (res.ok && typeof body?.text === 'string') {
+      try {
+        return { data: extractJson(body.text), model: body.model ?? 'site' };
+      } catch {
+        throw new LlmError('bad-response', 'answer was not JSON');
+      }
+    }
+    const kind = body?.tipo as LlmErrorKind | undefined;
+    const message = body?.erro ?? `HTTP ${res.status}`;
+    if (kind === 'quota' || kind === 'auth' || kind === 'overloaded') throw new LlmError(kind, message);
+    throw new LlmError('overloaded', message);
+  } catch (e) {
+    if (e instanceof LlmError) throw e;
+    if (req.signal?.aborted) throw new LlmError('aborted', 'Cancelled.');
+    throw new LlmError(controller.signal.aborted ? 'overloaded' : 'network', (e as Error).message);
+  } finally {
+    clearTimeout(timer);
+    req.signal?.removeEventListener('abort', relay);
+  }
+}
+
 export async function generateJson(req: JsonRequest): Promise<{ data: unknown; model: string }> {
   const key = apiKey();
-  if (!key) throw new LlmError('no-key', 'No Google API key configured.');
+  if (!key) return viaSite(req);
 
   const errors: string[] = [];
   let sawQuota = false;

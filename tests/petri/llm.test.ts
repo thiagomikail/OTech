@@ -109,9 +109,25 @@ await assert.rejects(
 await assert.rejects(run([]), (e: unknown) => e instanceof LlmError && e.kind === 'overloaded');
 assert.equal(calls.length, MODEL_CHAIN.length * 2);
 
-// 8. No key.
+// 8. No key of one's own: one call to the site's function, never to Google, and no key in the request.
 store.delete('petriplc:apiKey');
-await assert.rejects(run([ok({})]), (e: unknown) => e instanceof LlmError && e.kind === 'no-key');
+{
+  const realFetch = globalThis.fetch;
+  const relayed: { url: string; body: Record<string, unknown>; headers: Headers }[] = [];
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    relayed.push({ url, body: JSON.parse(String(init.body)), headers: new Headers(init.headers) });
+    return new Response(JSON.stringify({ text: '{"reply":"via site"}', model: 'gemini-flash-latest' }), { status: 200 });
+  }) as typeof fetch;
+  const r = await generateJson({ system: 's', turns: [{ role: 'user', text: 'hi' }] });
+  assert.deepEqual(r.data, { reply: 'via site' });
+  assert.equal(relayed.length, 1);
+  assert.equal(relayed[0].url, '/api/gemini');
+  assert.equal(relayed[0].body.app, 'petri');
+  assert.equal(relayed[0].headers.get('x-goog-api-key'), null);
+  globalThis.fetch = (async () => new Response(JSON.stringify({ erro: 'sem cota', tipo: 'quota' }), { status: 503 })) as typeof fetch;
+  await assert.rejects(generateJson({ system: 's', turns: [{ role: 'user', text: 'hi' }] }), (e: unknown) => e instanceof LlmError && e.kind === 'quota');
+  globalThis.fetch = realFetch;
+}
 store.set('petriplc:apiKey', 'test-key');
 
 // Answer normalization: sloppy ids, C-style guards, a tag typed with an accent and a space

@@ -9,8 +9,8 @@
  * Toda chamada leva o código do grupo em `x-ia-codigo` (IA_CODIGO). A síntese
  * leva também `x-ia-admin` (IA_ADMIN). Os casos ficam no schema `ia` do
  * Postgres do Bancada (IA_DATABASE_URL), fora do `public` que o Prisma do
- * Bancada sincroniza. A chave do Gemini (GOOGLE_API_KEY, ou a
- * VITE_GOOGLE_API_KEY que já existe) nunca sai do servidor.
+ * Bancada sincroniza. A chave do Gemini (GOOGLE_API_KEY) nunca sai
+ * do servidor.
  *
  * Anônimo de verdade: não se grava IP, e-mail nem cookie. O nome é opcional.
  * A classificação do Gemini é só uma proposta: quem envia vê, corrige e só
@@ -414,7 +414,7 @@ const depsReais = (): Deps => ({
     return r.criado_em;
   },
   gemini(instrucao, prompt, esquema, maxTokens) {
-    const chave = process.env.GOOGLE_API_KEY || process.env.VITE_GOOGLE_API_KEY;
+    const chave = process.env.GOOGLE_API_KEY;
     if (!chave) throw new Error('chave do Gemini ausente');
     return gemini(chave, instrucao, prompt, esquema, maxTokens);
   },

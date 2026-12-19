@@ -14,7 +14,7 @@
  *
  * Não é um proxy do Gemini: pergunta fora do assunto não chega nele, a
  * instrução manda recusar o resto, e há teto por visitante e no total.
- * A chave (`GOOGLE_API_KEY`, ou a `VITE_GOOGLE_API_KEY` que já existe) fica
+ * A chave (`GOOGLE_API_KEY`, só no servidor) fica
  * no servidor.
  */
 
@@ -176,7 +176,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || '?';
   if (!cabe(`ip:${ip}`, 4, 40) || !cabe('*', 20, 300)) return erro('Muitas perguntas seguidas. Espere um minuto e tente de novo.', 429);
 
-  const chave = (process.env.GOOGLE_API_KEY ?? process.env.VITE_GOOGLE_API_KEY ?? '').trim();
+  const chave = (process.env.GOOGLE_API_KEY ?? '').trim();
   if (!chave) return erro('A caixa de perguntas está sem chave agora.', 503);
 
   try {

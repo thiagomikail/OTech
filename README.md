@@ -112,10 +112,10 @@ The generated code runs the simulator's exact scan algorithm (consume at once,
 produce at the end of the scan, priority order). Places that provably never
 hold more than one token become `BOOL`, the rest `INT`.
 
-Four examples work without an API key. The key is the same
-`VITE_GOOGLE_API_KEY`; a user can also paste their own key, kept only in their
-browser. Like the FMEA, the key reaches the browser — move the Gemini call
-behind a server function before this becomes a product.
+Four examples work without Gemini. The assistant calls Gemini through the
+site's function `api/gemini.ts`, which holds `GOOGLE_API_KEY` on the server; a
+user can also paste their own key, kept only in their browser and sent straight
+to Google.
 
 ```bash
 npm run dev            # then open http://localhost:5173/petri/
@@ -236,8 +236,8 @@ the same period. On paper: nothing here places an order.
 
 | Variable | Description |
 |----------|-------------|
-| `VITE_GOOGLE_API_KEY` | Google AI Studio API key for Gemini (FMEA and PetriPLC). Bundled into the page by Vite. |
-| `GOOGLE_API_KEY` | Optional, server-only key for Mercado's question box (`api/perguntar.ts`). Without it the function falls back to `VITE_GOOGLE_API_KEY`. |
+| `GOOGLE_API_KEY` | Server-only Gemini key, used by `api/gemini.ts` (FMEA and PetriPLC), `api/perguntar.ts` (Mercado) and `api/ia.ts`. Never use a `VITE_` name for a key: Vite inlines those into the public JavaScript. |
+| `IA_DATABASE_URL`, `IA_CODIGO`, `IA_ADMIN` | The `/ia/` page; see `.env.example`. |
 
 ## License
 
@@ -263,7 +263,7 @@ on vellum, is documented in `DESIGN.md`; product facts are in `PRODUCT.md`.
   no IP, e-mail or tracking cookie is stored.
 - **Data**: schema `ia` (tables `casos`, `sinteses`) in Bancada's Supabase Postgres, outside the `public` schema
   that Bancada's Prisma syncs, reached by `api/ia.ts` through `IA_DATABASE_URL`. Gemini runs only in that function
-  (`GOOGLE_API_KEY` or the existing `VITE_GOOGLE_API_KEY`), with per-visitor and global limits.
+  (`GOOGLE_API_KEY`), with per-visitor and global limits.
 - **Tools board**: a second board under the cases ranks the tools, makers, kinds and stated models; picking a
   tool filters the cases board. Tools are stored in `ia.casos.ferramentas_det` (jsonb); older rows are rebuilt
   from the plain `ferramentas` names through a catalog in `api/ia.ts`.

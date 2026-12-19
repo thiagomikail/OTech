@@ -1,7 +1,6 @@
 import { KeyRound, RotateCcw, Square, Trash2, Undo2 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { t } from '../strings';
-import { apiKey } from '../llm/gemini';
 import { examples } from '../model/examples';
 import { useActions } from '../state/actions';
 import { newId, useStore, type ChatMessage } from '../state/store';
@@ -21,7 +20,6 @@ export default function ChatPanel({ onOpenKey }: { onOpenKey: () => void }) {
   const [draft, setDraft] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
   const hasNet = state.net.places.length + state.net.transitions.length > 0;
-  const hasKey = Boolean(apiKey());
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -43,17 +41,6 @@ export default function ChatPanel({ onOpenKey }: { onOpenKey: () => void }) {
         {state.busy && <Thinking model={state.busy.model} since={state.busy.since} />}
       </div>
 
-      {!hasKey && (
-        <div className="mx-3 mb-2 flex items-start gap-2 rounded-sm border border-line border-l-4 border-l-orange bg-field px-2.5 py-2 text-[13px] leading-snug text-ink">
-          <KeyRound size={15} className="mt-0.5 shrink-0 text-orange-ink" />
-          <div>
-            {t('chat.noKey')}{' '}
-            <button onClick={onOpenKey} className="font-semibold text-accent hover:underline">
-              {t('chat.setKey')}
-            </button>
-          </div>
-        </div>
-      )}
 
       <form onSubmit={submit} className="border-t border-line p-3">
         <div className="flex items-end gap-2 rounded-sm border border-line bg-field p-1.5 pl-2.5 focus-within:border-accent">

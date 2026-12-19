@@ -214,7 +214,7 @@ const STRINGS = {
   'howto.plcopen': 'CODESYS: Project → Import PLCopenXML. TwinCAT: right-click the PLC project → Import PLCopenXML.',
 
   'key.title': 'Google key (Gemini)',
-  'key.site': 'This site already has a key configured — nothing to do.',
+  'key.site': 'This site already has a key, kept on the server — nothing to do.',
   'key.noSite': 'This site has no key configured.',
   'key.own': 'Your key (stays in this browser only)',
   'key.ownSet': 'Using your key.',
@@ -222,7 +222,7 @@ const STRINGS = {
   'key.remove': 'Remove mine',
   'key.get': 'Create a key in Google AI Studio',
   'key.close': 'Close',
-  'key.note': 'The key goes from the browser straight to Google.',
+  'key.note': 'Your own key goes from this browser straight to Google. Without one, the site calls Gemini for you.',
   'key.fingerprint': 'Key in use: {fp}',
   'key.badShape': 'This does not look like a Google key: they start with "AIza" and are 39 characters long.',
 

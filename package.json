@@ -14,7 +14,8 @@
     "test:mercado": "tsx tests/mercado/desfecho.test.ts && tsx tests/mercado/api.test.ts",
     "test:mercado:e2e": "vite build && node tests/mercado/smoke.mjs",
     "test:ia": "tsx tests/ia/api.test.ts",
-    "test:ia:e2e": "vite build && node tests/ia/smoke.mjs"
+    "test:ia:e2e": "vite build && node tests/ia/smoke.mjs",
+    "test:gemini": "tsx tests/gemini/api.test.ts"
   },
   "dependencies": {
     "@dagrejs/dagre": "^1.1.8",

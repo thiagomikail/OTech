@@ -1,36 +1,35 @@
 /**
  * OT Workbench LLM Integration
  * 
- * Uses direct fetch calls to the Google Generative Language API.
- * This avoids SDK version issues entirely and gives us full control
- * over the API version, model selection, and error handling.
+ * Calls Gemini through the site's own function (/api/gemini), so the Google
+ * key stays on the server.
  * 
  * Best practices implemented:
  * - Input sanitization to prevent prompt injection
- * - Model fallback chain (tries gemini-2.5-flash → gemini-2.0-flash → gemini-pro)
+ * - Model fallback chain, on the server
  * - Strict system instructions embedded in the prompt
  * - Typed response parsing with fallback strategies
  * - Detailed error propagation for debugging
  */
 
-const API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
-
-// Model fallback chain — try modern models first, fall back to older ones
-const MODEL_CHAIN = [
-  'gemini-2.5-flash',
-  'gemini-2.0-flash',
-  'gemini-1.5-flash',
-  'gemini-pro',
-];
-
-function getApiKey(): string {
-  const key = import.meta.env.VITE_GOOGLE_API_KEY;
-  if (!key) {
-    throw new Error(
-      'Google API key not configured. Add VITE_GOOGLE_API_KEY to your .env.local file.'
-    );
+/**
+ * Gemini runs on the server (api/gemini.ts), which holds the site's key; the
+ * browser never sees it. The server picks the model and retries.
+ */
+async function callGemini(
+  prompt: string,
+  config: { temperature?: number; maxOutputTokens?: number } = {}
+): Promise<string> {
+  const response = await fetch('/api/gemini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ app: 'fmea', prompt, ...config }),
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || typeof data?.text !== 'string') {
+    throw new Error(data?.erro || `HTTP ${response.status}`);
   }
-  return key;
+  return data.text;
 }
 
 /**
@@ -39,75 +38,8 @@ function getApiKey(): string {
 function sanitizeInput(input: string, maxLength: number = 2000): string {
   if (!input) return '';
   // Strip control characters (keep newlines/tabs)
-  let clean = input.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+  const clean = input.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
   return clean.substring(0, maxLength);
-}
-
-/**
- * Core function: call the Gemini generateContent endpoint.
- * Tries each model in MODEL_CHAIN until one succeeds.
- */
-async function callGemini(
-  prompt: string,
-  config: { temperature?: number; maxOutputTokens?: number } = {}
-): Promise<string> {
-  const apiKey = getApiKey();
-  const generationConfig: Record<string, unknown> = {};
-  if (config.temperature !== undefined) generationConfig.temperature = config.temperature;
-  if (config.maxOutputTokens !== undefined) generationConfig.maxOutputTokens = config.maxOutputTokens;
-
-  const body = JSON.stringify({
-    contents: [{ parts: [{ text: prompt }] }],
-    ...(Object.keys(generationConfig).length > 0 && { generationConfig }),
-  });
-
-  const errors: string[] = [];
-
-  for (const model of MODEL_CHAIN) {
-    const url = `${API_BASE}/models/${model}:generateContent?key=${apiKey}`;
-
-    try {
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body,
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) {
-          console.log(`[OT Workbench LLM] Success with model: ${model}`);
-          return text;
-        }
-        errors.push(`${model}: Empty response from API`);
-        continue;
-      }
-
-      // Non-OK response — check if it's a model-not-found (404) → try next
-      const errorBody = await response.json().catch(() => null);
-      const errorMsg = errorBody?.error?.message || `HTTP ${response.status}`;
-
-      if (response.status === 404) {
-        errors.push(`${model}: Not available (${errorMsg})`);
-        continue; // Try next model
-      }
-
-      // For non-404 errors (auth, quota, etc.), don't keep trying
-      throw new Error(`API error (${model}): ${errorMsg}`);
-    } catch (err: any) {
-      if (err.message?.startsWith('API error')) {
-        throw err; // Re-throw non-retryable errors
-      }
-      errors.push(`${model}: ${err.message}`);
-      continue;
-    }
-  }
-
-  // All models failed
-  throw new Error(
-    `No available Gemini model found. Tried: ${MODEL_CHAIN.join(', ')}.\nDetails:\n${errors.join('\n')}`
-  );
 }
 
 // ─── Public API ─────────────────────────────────────────────────────────────
