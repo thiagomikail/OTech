@@ -92,7 +92,7 @@ const card = (p, ativo) => p.locator('[data-testid="ideia"]').filter({ has: p.lo
 {
   const { ctx, p } = await page({ viewport: { width: 1366, height: 900 } });
   await p.goto(`${BASE}/`);
-  check('home: Mercado in the top bar', (await p.locator('header a[href="/mercado/"]').count()) === 1);
+  check('home: Mercado listed under Home', (await p.locator('.split-home').textContent()).includes('Mercado'));
   check('home: Mercado card with its button', (await p.locator('[data-testid="home-mercado"]').count()) === 1);
   check('home: four apps', (await text(p, '#apps')).includes('4 apps'));
   if (OUT) await p.screenshot({ path: `${OUT}/home.png`, fullPage: true });

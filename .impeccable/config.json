@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "geist",
+        "createdAt": "2026-12-19T01:48:38.001Z",
+        "reason": "Home page has its own type; DESIGN.md documents only the /ia/ surface"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-19T01:48:38.014Z",
+        "reason": "Home page has its own type; DESIGN.md documents only the /ia/ surface"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-19T03:37:07.961Z",
+        "reason": "Canon build at Stripe craft bar, picked by the user; finish review judged it not material"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-19T03:37:07.975Z",
+        "reason": "Canon build at Stripe craft bar, picked by the user; finish review judged it not material"
+      }
+    ]
+  }
+}

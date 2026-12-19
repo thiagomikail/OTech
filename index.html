@@ -3,388 +3,323 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#3a3a3a" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Engineering tools for automation and reliability: PetriPLC turns a machine description into a Petri net and IEC 61131-3 code, FMEA ranks failure risks, Yield scores furnace combustion."
+      content="Working software for industrial operations, and two apps for home. PetriPLC turns a machine description into a Petri net and IEC 61131-3 code, FMEA ranks failure risks, Yield scores furnace combustion."
     />
     <link rel="icon" type="image/svg+xml" href="/workbench-icon.svg" />
     <link rel="stylesheet" href="/src/home/home.css" />
-    <title>OT Workbench</title>
+    <title>Operational Technology</title>
   </head>
-  <body class="min-h-screen">
-    <header class="sticky top-0 z-50 border-b border-black/40 bg-bar text-on-bar">
-      <nav class="mx-auto flex h-11 max-w-[1120px] items-center justify-between px-4 sm:px-6" aria-label="Main">
-        <a href="/" class="flex items-center gap-2.5">
-          <img src="/workbench-icon.svg" alt="" class="h-6 w-6" />
-          <span class="text-[13px] font-bold uppercase tracking-[0.1em]">OT Workbench</span>
+  <body>
+    <a class="skip" href="#plant">Skip to the tools</a>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a href="/" class="brand" aria-label="Operational Technology, home">
+          <img src="/workbench-icon.svg" alt="" width="26" height="26" />
+          <span>Operational Technology</span>
         </a>
-        <div class="flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.06em]">
-          <a href="/petri/" class="rounded-sm px-2.5 py-1.5 text-on-bar-2 transition-colors hover:bg-bar-raised hover:text-on-bar"
-            >PetriPLC</a
-          >
-          <a href="/fmea/" class="rounded-sm px-2.5 py-1.5 text-on-bar-2 transition-colors hover:bg-bar-raised hover:text-on-bar"
-            >FMEA</a
-          >
-          <a href="/yield/" class="rounded-sm px-2.5 py-1.5 text-on-bar-2 transition-colors hover:bg-bar-raised hover:text-on-bar"
-            >Yield</a
-          >
-          <a href="/mercado/" class="rounded-sm px-2.5 py-1.5 text-on-bar-2 transition-colors hover:bg-bar-raised hover:text-on-bar"
-            >Mercado</a
-          >
-        </div>
-      </nav>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#plant"><i class="dot dot-plant" aria-hidden="true"></i>Plant</a>
+          <a href="#home-apps"><i class="dot dot-home" aria-hidden="true"></i>Home</a>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <section class="relative isolate h-[min(78vh,640px)] min-h-[480px] overflow-hidden bg-[#161616] text-white">
-        <canvas id="terrain" class="absolute inset-0 block h-full w-full" aria-hidden="true"></canvas>
-        <div
-          class="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#161616_0%,rgba(22,22,22,0.9)_42%,rgba(22,22,22,0)_72%)] sm:bg-[linear-gradient(90deg,#161616_0%,rgba(22,22,22,0.88)_32%,rgba(22,22,22,0.2)_68%,rgba(22,22,22,0)_100%)]"
-        ></div>
-        <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(0deg,#161616,rgba(22,22,22,0))]"
-        ></div>
-        <div class="relative mx-auto flex h-full max-w-[1120px] flex-col justify-end px-4 pb-14 sm:justify-center sm:px-6 sm:pb-0">
-          <p class="font-mono text-[12px] uppercase tracking-[0.24em] text-[#e0a000]">OT Workbench</p>
-          <h1 class="mt-4 max-w-[640px] text-[40px] font-bold uppercase leading-[0.98] tracking-[0.01em] sm:text-[60px]">
-            Tools for the people who keep plants running.
-          </h1>
-          <p class="mt-5 max-w-[520px] text-[17px] leading-snug text-white/70 sm:text-[19px]">
-            Model a machine and generate its PLC code. Rank failure risks before they stop the line. Score how well your
-            furnaces burn. Right in your browser.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#apps"
-              class="inline-flex h-11 items-center gap-2 rounded-sm border border-[#3d7ad0] bg-[#2f6bbf] px-5 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#3d7ad0]"
-              >Explore the tools
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" /></svg
-            ></a>
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-copy">
+            <h1>Tools for the people who keep plants running.</h1>
+            <p class="lede">
+              Model a machine and generate its PLC code. Rank failure risks before they stop the line. Score how well your
+              furnaces burn. Right in your browser. And, on the side, two apps built for home.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#plant">
+                Explore the tools
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg>
+              </a>
+              <a class="btn btn-quiet" href="#home-apps">See the home apps</a>
+            </div>
+          </div>
+
+          <div class="stack" aria-hidden="true">
+            <figure class="frame stack-yield">
+              <div class="frame-bar"><span>Yield</span><span class="muted">RB-02</span></div>
+              <div class="score">
+                <svg viewBox="0 0 80 80" class="ring">
+                  <circle cx="40" cy="40" r="33" class="ring-bg" />
+                  <circle cx="40" cy="40" r="33" class="ring-fg" stroke-dasharray="128 207" transform="rotate(-90 40 40)" />
+                  <text x="40" y="47" text-anchor="middle">62</text>
+                </svg>
+                <div>
+                  <b>Sidewell B</b>
+                  <span class="chip chip-warn">Degraded</span>
+                  <small><span class="mono pos">$74k a year</span> recoverable <span class="sample">sample</span></small>
+                </div>
+              </div>
+            </figure>
+            <figure class="frame stack-fmea">
+              <div class="frame-bar"><span>FMEA</span><span class="muted">Hot mill · 75 modes</span></div>
+              <table class="mini-table">
+                <thead><tr><th>Failure mode</th><th>S</th><th>O</th><th>D</th><th>AP</th></tr></thead>
+                <tbody>
+                  <tr><td>Bearing race spalling</td><td>7</td><td>4</td><td>5</td><td><span class="ap ap-h">H</span></td></tr>
+                  <tr><td>Valve spool stick</td><td>8</td><td>6</td><td>4</td><td><span class="ap ap-m">M</span></td></tr>
+                  <tr><td>Coolant colonization</td><td>4</td><td>7</td><td>6</td><td><span class="ap ap-l">L</span></td></tr>
+                </tbody>
+              </table>
+            </figure>
+            <figure class="frame stack-petri">
+              <div class="frame-bar"><span>PetriPLC</span><span class="muted">running</span></div>
+              <svg viewBox="0 0 360 120" class="net">
+                <path class="arc" d="M54 50h31M97 50h42M171 50h30M213 50h50" />
+                <path class="arc" d="M295 50h35q8 0 8 8v40q0 8-8 8H22q-8 0-8-8V58q0-8 8-8h0" />
+                <circle cx="38" cy="50" r="16" class="place" />
+                <circle cx="155" cy="50" r="16" class="place" />
+                <circle cx="279" cy="50" r="16" class="place place-on" />
+                <circle cx="279" cy="50" r="4.5" class="token" />
+                <rect x="88" y="34" width="8" height="32" class="tr" />
+                <rect x="204" y="34" width="8" height="32" class="tr tr-on" />
+                <text x="38" y="88">IDLE</text><text x="155" y="88">FEEDING</text><text x="279" y="88">DWELL</text>
+              </svg>
+            </figure>
+            <p class="stack-note">Screens from the tools, with sample data</p>
           </div>
         </div>
-        <p class="absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35 sm:right-6">
-          Energy terrain · illustrative
-        </p>
+
+        <div class="wrap">
+          <nav class="split" aria-label="Tools by division">
+            <a class="split-seg split-plant" href="#plant">
+              <span class="split-head"><b>Plant</b><span class="num">4 tools</span></span>
+              <span class="split-names">FMEA · PetriPLC · Yield · AI field cases</span>
+            </a>
+            <a class="split-seg split-home" href="#home-apps">
+              <span class="split-head"><b>Home</b><span class="num">2 apps</span></span>
+              <span class="split-names">Mercado · Bancada</span>
+            </a>
+          </nav>
+        </div>
       </section>
 
-      <section id="apps" class="mx-auto max-w-[1120px] scroll-mt-12 px-4 pb-4 pt-12 sm:px-6" aria-labelledby="apps-title">
-        <div class="mb-4 flex items-end justify-between border-b border-line pb-2">
-          <h2 id="apps-title" class="text-[13px] font-bold uppercase tracking-[0.1em] text-ink-2">Tools</h2>
-          <span class="font-mono text-[12px] text-ink-3">4 apps</span>
-        </div>
+      <section id="plant" class="division division-plant" aria-labelledby="plant-title">
+        <div class="wrap">
+          <header class="division-head">
+            <h2 id="plant-title"><span class="w-plant">Plant.</span> For industrial operations.</h2>
+            <p>Engineering tools built on the standards plants already use. Open, free, nothing to install.</p>
+          </header>
 
-        <div class="grid gap-4 md:grid-cols-2">
-          <article class="flex flex-col rounded-sm border border-line bg-surface">
-            <div class="flex h-9 items-center gap-2 border-b border-line bg-strip px-3">
-              <img src="/petri-icon.svg" alt="" class="h-5 w-5" />
-              <h3 class="text-[12px] font-bold uppercase tracking-[0.08em]">PetriPLC</h3>
-              <span class="ml-auto font-mono text-[11px] text-ink-3">/petri</span>
-            </div>
-            <div class="flex flex-1 flex-col p-5">
-              <p class="text-[22px] font-semibold leading-tight">From a description to PLC code.</p>
-              <p class="mt-2 text-[15px] leading-relaxed text-ink-2">
-                Describe a machine in plain words. Get a Petri net you can simulate and check, then generate IEC 61131-3
-                code.
-              </p>
-              <ul class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-2">
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Structured Text</li>
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Siemens SCL</li>
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Studio 5000</li>
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">PLCopen XML</li>
-              </ul>
-              <div class="mt-5 rounded-sm border border-line bg-field px-2 py-3">
-                <svg viewBox="0 0 440 170" class="w-full" role="img" aria-label="A three-step Petri net with a timer running in the last step">
-                  <g class="fill-none stroke-ink-3" stroke-width="1.5">
-                    <path d="M58 64H90M104 64H136M178 64H210M224 64H256M298 64H330" />
-                    <path d="M344 64H384Q392 64 392 72V140Q392 148 384 148H16Q8 148 8 140V72Q8 64 15 64" />
-                  </g>
-                  <g class="fill-ink-3">
-                    <path d="M22 64l-7-4v8zM96 64l-7-4v8zM142 64l-7-4v8zM216 64l-7-4v8zM262 64l-7-4v8zM336 64l-7-4v8z" />
-                  </g>
-                  <circle cx="40" cy="64" r="18" class="fill-surface stroke-ink-2" stroke-width="1.5" />
-                  <circle cx="160" cy="64" r="18" class="fill-surface stroke-ink-2" stroke-width="1.5" />
-                  <circle cx="280" cy="64" r="18" class="fill-surface stroke-accent" stroke-width="3" />
-                  <circle cx="280" cy="64" r="4.5" class="fill-ink" />
-                  <rect x="96" y="46" width="8" height="36" class="fill-ink-3" fill-opacity="0.4" />
-                  <rect x="216" y="46" width="8" height="36" class="fill-ink-3" fill-opacity="0.4" />
-                  <rect x="336" y="46" width="8" height="36" class="fill-surface stroke-indigo" stroke-width="1.5" />
-                  <rect x="336" y="60.4" width="8" height="21.6" class="fill-indigo" />
-                  <g class="fill-ink" font-size="13" font-weight="600" text-anchor="middle">
-                    <text x="40" y="106">IDLE</text>
-                    <text x="160" y="106">FEEDING</text>
-                    <text x="280" y="106">DWELL</text>
-                  </g>
-                  <g class="font-mono" font-size="11" text-anchor="middle">
-                    <text x="160" y="123" class="fill-ink-3">feed_down</text>
-                    <text x="280" y="123" class="fill-green-ink">spindle</text>
-                    <text x="100" y="36" class="fill-ink-3">start</text>
-                    <text x="220" y="36" class="fill-ink-3">limit_down</text>
-                    <text x="340" y="36" class="fill-indigo-ink">1.5 s</text>
-                  </g>
-                </svg>
-              </div>
-              <a
-                href="/petri/"
-                class="mt-5 inline-flex h-9 items-center gap-2 self-start rounded-sm border border-accent-hover bg-accent px-4 text-[12px] font-bold uppercase tracking-[0.06em] text-on-accent transition-colors hover:bg-accent-hover"
-                data-testid="home-petri"
-                >Open PetriPLC
-                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-              ></a>
-            </div>
-          </article>
-
-          <article class="flex flex-col rounded-sm border border-line bg-surface">
-            <div class="flex h-9 items-center gap-2 border-b border-line bg-strip px-3">
-              <img src="/fmea-icon.svg" alt="" class="h-5 w-5" />
-              <h3 class="text-[12px] font-bold uppercase tracking-[0.08em]">FMEA</h3>
-              <span class="ml-auto font-mono text-[11px] text-ink-3">/fmea</span>
-            </div>
-            <div class="flex flex-1 flex-col p-5">
-              <p class="text-[22px] font-semibold leading-tight">Failure modes, ranked.</p>
-              <p class="mt-2 text-[15px] leading-relaxed text-ink-2">
-                Failure Mode and Effects Analysis with AIAG-VDA action priority and AI-suggested failure modes. Comes with
-                a 75-mode aluminum hot rolling mill study.
-              </p>
-              <ul class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-2">
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Action priority</li>
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Risk dashboard</li>
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Word import</li>
-                <li class="rounded-sm border border-line bg-raised px-2 py-0.5">AI suggestions</li>
-              </ul>
-              <div class="mt-5 overflow-hidden rounded-sm border border-line bg-field text-[13px]" aria-hidden="true">
-                <div
-                  class="grid grid-cols-[1fr_1.5rem_1.5rem_1.5rem_2rem] items-center gap-x-2 border-b border-line bg-strip px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-ink-2"
-                >
-                  <span>Failure mode</span><span class="text-center">S</span><span class="text-center">O</span
-                  ><span class="text-center">D</span><span class="text-center">AP</span>
-                </div>
-                <div class="grid grid-cols-[1fr_1.5rem_1.5rem_1.5rem_2rem] items-center gap-x-2 border-b border-line px-3 py-2">
-                  <span class="truncate">Bearing race spalling and seizure</span>
-                  <span class="text-center font-mono text-ink-2">7</span><span class="text-center font-mono text-ink-2">4</span
-                  ><span class="text-center font-mono text-ink-2">5</span>
-                  <span class="rounded-sm bg-red text-center text-[11px] font-bold leading-5 text-white">H</span>
-                </div>
-                <div class="grid grid-cols-[1fr_1.5rem_1.5rem_1.5rem_2rem] items-center gap-x-2 border-b border-line px-3 py-2">
-                  <span class="truncate">Valve spool stick or null shift</span>
-                  <span class="text-center font-mono text-ink-2">8</span><span class="text-center font-mono text-ink-2">6</span
-                  ><span class="text-center font-mono text-ink-2">4</span>
-                  <span class="rounded-sm bg-orange text-center text-[11px] font-bold leading-5 text-black">M</span>
-                </div>
-                <div class="grid grid-cols-[1fr_1.5rem_1.5rem_1.5rem_2rem] items-center gap-x-2 px-3 py-2">
-                  <span class="truncate">Bacterial/fungal colonization</span>
-                  <span class="text-center font-mono text-ink-2">4</span><span class="text-center font-mono text-ink-2">7</span
-                  ><span class="text-center font-mono text-ink-2">6</span>
-                  <span class="rounded-sm bg-green/15 text-center text-[11px] font-bold leading-5 text-green-ink">L</span>
-                </div>
-              </div>
-              <a
-                href="/fmea/"
-                class="mt-5 inline-flex h-9 items-center gap-2 self-start rounded-sm border border-accent-hover bg-accent px-4 text-[12px] font-bold uppercase tracking-[0.06em] text-on-accent transition-colors hover:bg-accent-hover"
-                data-testid="home-fmea"
-                >Open FMEA
-                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-              ></a>
-            </div>
-          </article>
-
-          <article class="flex flex-col rounded-sm border border-line bg-surface md:col-span-2">
-            <div class="flex h-9 items-center gap-2 border-b border-line bg-strip px-3">
-              <img src="/yield-icon.svg" alt="" class="h-5 w-5" />
-              <h3 class="text-[12px] font-bold uppercase tracking-[0.08em]">Yield</h3>
-              <span class="ml-auto font-mono text-[11px] text-ink-3">/yield</span>
-            </div>
-            <div class="flex flex-1 flex-col gap-5 p-5 md:flex-row">
-              <div class="flex flex-1 flex-col">
-                <p class="text-[22px] font-semibold leading-tight">Furnace energy, scored.</p>
-                <p class="mt-2 text-[15px] leading-relaxed text-ink-2">
-                  Scores each regenerative burner pair from 0 to 100 with the US DOE available-heat method, turns the gaps
-                  into a costed action plan, and keeps a live FMEA that reacts to the readings. Runs on a demo melt shop
-                  with three sidewell furnaces and a rotary kiln.
+          <div class="tools">
+            <article class="tool tool-wide">
+              <div class="tool-copy">
+                <h3><img src="/petri-icon.svg" alt="" width="22" height="22" />PetriPLC</h3>
+                <p class="tool-claim">From a description to PLC code.</p>
+                <p>
+                  Describe a machine in plain words. Get a Petri net you can simulate and check, then generate IEC 61131-3
+                  code.
                 </p>
-                <ul class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-2">
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Combustion score</li>
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Costed action plan</li>
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Live FMEA</li>
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Energy scheduling</li>
+                <ul class="specs">
+                  <li>Structured Text</li><li>Siemens SCL</li><li>Studio 5000</li><li>PLCopen XML</li>
                 </ul>
-                <a
-                  href="/yield/"
-                  class="mt-5 inline-flex h-9 items-center gap-2 self-start rounded-sm border border-accent-hover bg-accent px-4 text-[12px] font-bold uppercase tracking-[0.06em] text-on-accent transition-colors hover:bg-accent-hover md:mt-auto"
-                  data-testid="home-yield"
-                  >Open Yield
-                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-                ></a>
+                <a class="btn btn-primary btn-sm" href="/petri/" data-testid="home-petri">Open PetriPLC<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg></a>
               </div>
-              <div class="rounded-sm border border-line bg-field p-4 md:w-[46%] md:shrink-0" aria-hidden="true">
-                <div class="flex items-center gap-4">
-                  <svg viewBox="0 0 80 80" class="h-20 w-20 shrink-0">
-                    <circle cx="40" cy="40" r="34" fill="none" class="stroke-fill-strong" stroke-width="7" />
-                    <circle
-                      cx="40"
-                      cy="40"
-                      r="34"
-                      fill="none"
-                      class="stroke-orange"
-                      stroke-width="7"
-                      stroke-dasharray="132.4 213.6"
-                      transform="rotate(-90 40 40)"
-                    />
-                    <text x="40" y="47" text-anchor="middle" class="fill-ink font-mono" font-size="21" font-weight="500">62</text>
+              <figure class="frame tool-visual" aria-hidden="true">
+                <div class="frame-bar"><span>Drill cycle</span><span class="muted">Structured Text</span></div>
+                <div class="petri-pair">
+                  <svg viewBox="0 0 300 96" class="net net-sm">
+                    <path class="arc" d="M50 40h33M91 40h42M161 40h38M207 40h33" />
+                    <path class="arc" d="M240 40h26q8 0 8 8v30q0 8-8 8H24q-8 0-8-8V48q0-8 8-8h-2" />
+                    <circle cx="36" cy="40" r="14" class="place" />
+                    <circle cx="147" cy="40" r="14" class="place place-on" />
+                    <circle cx="147" cy="40" r="4" class="token" />
+                    <rect x="83" y="26" width="8" height="28" class="tr" />
+                    <rect x="199" y="26" width="8" height="28" class="tr tr-on" />
+                    <text x="36" y="74">IDLE</text><text x="147" y="74">FEEDING</text>
+                    <text x="87" y="16" class="lbl">start</text><text x="203" y="16" class="lbl">limit_down</text>
                   </svg>
-                  <div class="min-w-0">
-                    <p class="text-[15px] font-bold uppercase tracking-[0.04em]">RB-02 Sidewell B</p>
-                    <span
-                      class="mt-1 inline-block rounded-sm bg-orange px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-black"
-                      >Degraded</span
-                    >
-                    <p class="mt-1.5 text-[13px] text-ink-2">
-                      <span class="font-mono font-medium text-green-ink">$74k a year</span> recoverable
-                    </p>
-                  </div>
+                  <pre class="code"><span class="k">CASE</span> step <span class="k">OF</span>
+  1: <span class="k">IF</span> start <span class="k">THEN</span> step := 2; <span class="k">END_IF</span>;
+  2: feed_down := TRUE;
+     <span class="k">IF</span> limit_down <span class="k">THEN</span> step := 3; <span class="k">END_IF</span>;
+  3: spindle := TRUE;
+     tDwell(IN := TRUE, PT := T#1.5S);
+<span class="k">END_CASE</span>;</pre>
                 </div>
-                <div class="mt-4 space-y-2.5 text-[12px]">
-                  <div class="grid grid-cols-[1fr_2.5rem] items-center gap-x-3">
-                    <span class="font-semibold uppercase tracking-[0.04em] text-ink-2">Thermal recovery</span
-                    ><span class="text-right font-mono text-ink">65</span>
-                    <div class="col-span-2 mt-1 h-1.5 bg-fill-strong"><div class="h-full bg-orange" style="width: 65%"></div></div>
-                  </div>
-                  <div class="grid grid-cols-[1fr_2.5rem] items-center gap-x-3">
-                    <span class="font-semibold uppercase tracking-[0.04em] text-ink-2">Combustion control</span
-                    ><span class="text-right font-mono text-ink">31</span>
-                    <div class="col-span-2 mt-1 h-1.5 bg-fill-strong"><div class="h-full bg-red" style="width: 31%"></div></div>
-                  </div>
-                  <div class="grid grid-cols-[1fr_2.5rem] items-center gap-x-3">
-                    <span class="font-semibold uppercase tracking-[0.04em] text-ink-2">Media bed integrity</span
-                    ><span class="text-right font-mono text-ink">70</span>
-                    <div class="col-span-2 mt-1 h-1.5 bg-fill-strong"><div class="h-full bg-orange" style="width: 70%"></div></div>
-                  </div>
-                  <div class="grid grid-cols-[1fr_2.5rem] items-center gap-x-3">
-                    <span class="font-semibold uppercase tracking-[0.04em] text-ink-2">Reversal cycle</span
-                    ><span class="text-right font-mono text-ink">71</span>
-                    <div class="col-span-2 mt-1 h-1.5 bg-fill-strong"><div class="h-full bg-orange" style="width: 71%"></div></div>
-                  </div>
-                  <div class="grid grid-cols-[1fr_2.5rem] items-center gap-x-3">
-                    <span class="font-semibold uppercase tracking-[0.04em] text-ink-2">Emissions</span
-                    ><span class="text-right font-mono text-ink">100</span>
-                    <div class="col-span-2 mt-1 h-1.5 bg-fill-strong"><div class="h-full bg-green" style="width: 100%"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+              </figure>
+            </article>
 
-          <article class="flex flex-col rounded-sm border border-line bg-surface md:col-span-2">
-            <div class="flex h-9 items-center gap-2 border-b border-line bg-strip px-3">
-              <img src="/mercado-icon.svg" alt="" class="h-5 w-5" />
-              <h3 class="text-[12px] font-bold uppercase tracking-[0.08em]">Mercado</h3>
-              <span class="ml-auto font-mono text-[11px] text-ink-3">/mercado</span>
-            </div>
-            <div class="flex flex-1 flex-col gap-5 p-5 md:flex-row">
-              <div class="flex flex-1 flex-col">
-                <p class="text-[22px] font-semibold leading-tight">Weekly trade ideas, with receipts.</p>
-                <p class="mt-2 text-[15px] leading-relaxed text-ink-2">
+            <article class="tool">
+              <div class="tool-copy">
+                <h3><img src="/fmea-icon.svg" alt="" width="22" height="22" />FMEA</h3>
+                <p class="tool-claim">Failure modes, ranked.</p>
+                <p>
+                  Failure Mode and Effects Analysis with AIAG-VDA action priority and AI-suggested failure modes. Comes with
+                  a 75-mode aluminum hot rolling mill study.
+                </p>
+                <ul class="specs"><li>Action priority</li><li>Risk dashboard</li><li>Word import</li><li>AI suggestions</li></ul>
+              </div>
+              <figure class="frame tool-visual" aria-hidden="true">
+                <div class="frame-bar"><span>Action priority</span><span class="muted">AIAG-VDA</span></div>
+                <div class="meters">
+                  <div><span>High</span><b class="mono">21</b><i style="--w: 28%" class="bar-h"></i></div>
+                  <div><span>Medium</span><b class="mono">34</b><i style="--w: 46%" class="bar-m"></i></div>
+                  <div><span>Low</span><b class="mono">20</b><i style="--w: 27%" class="bar-l"></i></div>
+                </div>
+                <p class="frame-note">Illustrative split</p>
+              </figure>
+              <a class="btn btn-primary btn-sm" href="/fmea/" data-testid="home-fmea">Open FMEA<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg></a>
+            </article>
+
+            <article class="tool">
+              <div class="tool-copy">
+                <h3><img src="/yield-icon.svg" alt="" width="22" height="22" />Yield</h3>
+                <p class="tool-claim">Furnace energy, scored.</p>
+                <p>
+                  Scores each regenerative burner pair from 0 to 100 with the US DOE available-heat method, turns the gaps
+                  into a costed action plan, and keeps a live FMEA that reacts to the readings.
+                </p>
+                <ul class="specs"><li>Combustion score</li><li>Costed action plan</li><li>Live FMEA</li></ul>
+              </div>
+              <figure class="frame tool-visual" aria-hidden="true">
+                <div class="frame-bar"><span>RB-02 Sidewell B</span><span class="muted">demo melt shop</span></div>
+                <div class="meters">
+                  <div><span>Thermal recovery</span><b class="mono">65</b><i style="--w: 65%" class="bar-m"></i></div>
+                  <div><span>Combustion control</span><b class="mono">31</b><i style="--w: 31%" class="bar-h"></i></div>
+                  <div><span>Emissions</span><b class="mono">100</b><i style="--w: 100%" class="bar-l"></i></div>
+                </div>
+              </figure>
+              <a class="btn btn-primary btn-sm" href="/yield/" data-testid="home-yield">Open Yield<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg></a>
+            </article>
+
+            <article class="tool tool-wide">
+              <div class="tool-copy">
+                <h3><img src="/ia-icon.svg" alt="" width="22" height="22" />AI field cases</h3>
+                <p class="tool-claim">How a group of engineers actually uses AI.</p>
+                <p>
+                  A board where Unifei engineering alumni living in the US tell how they use AI at work and at home. It
+                  separates each case from the tools and models behind it, and builds the agenda for a group conversation
+                  on 13 Jan 2027.
+                </p>
+                <ul class="specs"><li>In Portuguese</li><li>Invite code</li><li>Tools dashboard</li><li>PDF and slides</li></ul>
+                <a class="btn btn-quiet btn-sm" href="/ia/">Open with an invite code<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg></a>
+              </div>
+              <figure class="frame tool-visual" aria-hidden="true">
+                <div class="frame-bar"><span>How a case is split</span><span class="muted">the fields</span></div>
+                <div class="case">
+                  <p class="case-text case-blank">The case, in the member's own words</p>
+                  <div class="case-parts">
+                    <div><span>Tool</span><b>Name</b><small>maker · model</small></div>
+                    <div><span>Kind</span><b>Assistant</b><small>code, automation, platform</small></div>
+                    <div><span>Area</span><b>Where</b><small>work or home</small></div>
+                  </div>
+                </div>
+              </figure>
+            </article>
+          </div>
+
+          <ul class="facts">
+            <li><b>Standards built in.</b> IEC 61131-3 code for four targets, action priority from the AIAG-VDA tables, and the US DOE available-heat method.</li>
+            <li><b>AI drafts, you decide.</b> Gemini sketches the net and suggests failure modes. You review, edit or undo.</li>
+            <li><b>Nothing to install.</b> Runs in the browser, on a laptop, a tablet or a phone.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="home-apps" class="division division-home" aria-labelledby="home-title">
+        <div class="wrap">
+          <header class="division-head">
+            <h2 id="home-title"><span class="w-home">Home.</span> For personal use.</h2>
+            <p>Two apps built for my own household and my own money. Same craft, smaller audience.</p>
+          </header>
+
+          <div class="tools">
+            <article class="tool tool-wide">
+              <div class="tool-copy">
+                <h3><img src="/mercado-icon.svg" alt="" width="22" height="22" />Mercado</h3>
+                <p class="tool-claim">Weekly trade ideas, with receipts.</p>
+                <p>
                   Every Monday before the open: a handful of stock, ETF, option, crypto and prediction-market ideas, each
                   with its sources, its stop and what would kill it. Every idea is scored by fixed rules against the S&amp;P
-                  500, and the misses stay on the record. In Portuguese, on paper.
+                  500, and the misses stay on the record.
                 </p>
-                <ul class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-2">
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Weekly research</li>
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Stop &amp; target</li>
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Hit rate vs SPY</li>
-                  <li class="rounded-sm border border-line bg-raised px-2 py-0.5">Prediction markets</li>
-                </ul>
-                <a
-                  href="/mercado/"
-                  class="mt-5 inline-flex h-9 items-center gap-2 self-start rounded-sm border border-accent-hover bg-accent px-4 text-[12px] font-bold uppercase tracking-[0.06em] text-on-accent transition-colors hover:bg-accent-hover md:mt-auto"
-                  data-testid="home-mercado"
-                  >Open Mercado
-                  <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg
-                ></a>
+                <ul class="specs"><li>In Portuguese</li><li>Stop &amp; target</li><li>Hit rate vs SPY</li><li>Prediction markets</li></ul>
+                <a class="btn btn-home btn-sm" href="/mercado/" data-testid="home-mercado">Open Mercado<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg></a>
               </div>
-              <div class="rounded-sm border border-line bg-field p-4 md:w-[46%] md:shrink-0" aria-hidden="true">
-                <div class="flex items-center justify-between">
-                  <p class="font-mono text-[15px] font-medium">IDEA · 1 MONTH</p>
-                  <span class="inline-block rounded-sm bg-green/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-green-ink"
-                    >Long</span
-                  >
+              <figure class="frame tool-visual" aria-hidden="true">
+                <div class="frame-bar"><span>Idea · 1 month</span><span class="chip chip-pos">Long</span></div>
+                <div class="trade">
+                  <div class="trade-track"><i class="trade-stop"></i><i class="trade-gain"></i><i class="trade-entry"></i><i class="trade-now"></i></div>
+                  <div class="trade-axis mono"><span>stop −4%</span><span>entry</span><span>target +7%</span></div>
                 </div>
-                <div class="relative mt-4 h-8">
-                  <div class="absolute left-[8%] top-1/2 h-1.5 w-[28%] -translate-y-1/2 bg-red/45"></div>
-                  <div class="absolute left-[36%] top-1/2 h-1.5 w-[56%] -translate-y-1/2 bg-green/45"></div>
-                  <div class="absolute left-[36%] top-1 h-6 w-0.5 -translate-x-1/2 bg-ink"></div>
-                  <div class="absolute left-[61%] top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-green ring-2 ring-field"></div>
-                </div>
-                <div class="mt-1 flex justify-between font-mono text-[12px]">
-                  <span class="text-ink-3">stop −4%</span><span>entry</span><span class="text-ink-3">target +7%</span>
-                </div>
-                <div class="mt-4 space-y-2.5 text-[12px]">
-                  <div class="grid grid-cols-[1fr_3.5rem] items-center gap-x-3">
-                    <span class="font-semibold uppercase tracking-[0.04em] text-ink-2">Ideas</span
-                    ><span class="text-right font-mono text-green-ink">+2.4%</span>
-                    <div class="col-span-2 mt-1 h-1.5 bg-fill-strong"><div class="h-full bg-green" style="width: 64%"></div></div>
-                  </div>
-                  <div class="grid grid-cols-[1fr_3.5rem] items-center gap-x-3">
-                    <span class="font-semibold uppercase tracking-[0.04em] text-ink-2">Same money in SPY</span
-                    ><span class="text-right font-mono text-ink">+1.1%</span>
-                    <div class="col-span-2 mt-1 h-1.5 bg-fill-strong"><div class="h-full bg-ink-3" style="width: 30%"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+                <p class="frame-note">How every idea is framed: an entry, a stop and a target, set before the open.</p>
+              </figure>
+            </article>
 
-      <section class="mx-auto mt-12 max-w-[1120px] px-4 sm:px-6" aria-labelledby="why">
-        <div class="mb-4 flex items-end justify-between border-b border-line pb-2">
-          <h2 id="why" class="text-[13px] font-bold uppercase tracking-[0.1em] text-ink-2">Built for the plant floor</h2>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-3">
-          <div class="rounded-sm border border-line bg-surface">
-            <div class="flex h-9 items-center gap-2 border-b border-line bg-strip px-3">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 text-ink-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              <h3 class="text-[12px] font-bold uppercase tracking-[0.08em]">Standards built in</h3>
-            </div>
-            <p class="p-4 text-[15px] leading-relaxed text-ink-2">
-              IEC 61131-3 code for four targets, action priority from the AIAG-VDA tables, and the US DOE available-heat
-              method.
-            </p>
-          </div>
-          <div class="rounded-sm border border-line bg-surface">
-            <div class="flex h-9 items-center gap-2 border-b border-line bg-strip px-3">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 text-ink-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-              </svg>
-              <h3 class="text-[12px] font-bold uppercase tracking-[0.08em]">AI drafts, you decide</h3>
-            </div>
-            <p class="p-4 text-[15px] leading-relaxed text-ink-2">
-              Gemini sketches the net and suggests failure modes. You review, edit or undo.
-            </p>
-          </div>
-          <div class="rounded-sm border border-line bg-surface">
-            <div class="flex h-9 items-center gap-2 border-b border-line bg-strip px-3">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 text-ink-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8M10 19v-3.96 3.15M7 19h5" />
-                <rect width="6" height="10" x="16" y="12" rx="2" />
-              </svg>
-              <h3 class="text-[12px] font-bold uppercase tracking-[0.08em]">Nothing to install</h3>
-            </div>
-            <p class="p-4 text-[15px] leading-relaxed text-ink-2">Runs in the browser, on a laptop, a tablet or a phone.</p>
+            <article class="tool tool-wide tool-private">
+              <div class="tool-copy">
+                <h3>
+                  <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true" class="bancada-mark"><rect width="22" height="22" rx="5" /><path d="M5 9h12M7 9v8M15 9v8M5 6h12" /></svg>
+                  Bancada
+                  <span class="private"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg>Private</span>
+                </h3>
+                <p class="tool-claim">The kitchen and training app of one household.</p>
+                <p>
+                  Pantry, shopping list, weekly menu and recipes on one side; workouts with exercise videos on the other.
+                  Installed on the kitchen iPad and two phones, with voice and photo input and reminders by push.
+                </p>
+                <ul class="specs"><li>Pantry &amp; list</li><li>Weekly menu</li><li>Workouts</li><li>Installs as an app</li></ul>
+                <p class="private-note">Built for two people and kept private: there is no public version to open. The screens are illustrative.</p>
+              </div>
+              <div class="phones" role="img" aria-label="Three illustrative Bancada screens: tonight's dinner, the shopping list and a workout in progress">
+                <figure class="phone">
+                  <div class="phone-top"><b>Tonight</b><span class="muted">Thu</span></div>
+                  <div class="dish">
+                    <span class="dish-plate" aria-hidden="true"></span>
+                    <b>Salmon, rice, greens</b>
+                    <small>35 min · serves 2</small>
+                  </div>
+                  <ul class="phone-list">
+                    <li><span>Defrost salmon</span><small class="mono">by 16:00</small></li>
+                    <li><span>Rice is low</span><small class="warn">add to list</small></li>
+                  </ul>
+                  <figcaption>Menu</figcaption>
+                </figure>
+                <figure class="phone">
+                  <div class="phone-top"><b>List</b><span class="muted">5 items</span></div>
+                  <ul class="phone-list check">
+                    <li class="done"><span>Eggs</span></li>
+                    <li class="done"><span>Spinach</span></li>
+                    <li><span>Rice, 2 kg</span></li>
+                    <li><span>Greek yogurt</span></li>
+                    <li><span>Lemons</span></li>
+                  </ul>
+                  <figcaption>Shopping</figcaption>
+                </figure>
+                <figure class="phone">
+                  <div class="phone-top"><b>Leg day</b><span class="muted">set 3 of 4</span></div>
+                  <div class="lift">
+                    <b>Goblet squat</b>
+                    <div class="sets"><i class="on"></i><i class="on"></i><i class="now"></i><i></i></div>
+                    <small class="mono">12 reps · 16 kg · rest 90 s</small>
+                  </div>
+                  <ul class="phone-list">
+                    <li><span>Romanian deadlift</span><small>next</small></li>
+                  </ul>
+                  <figcaption>Training</figcaption>
+                </figure>
+              </div>
+            </article>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="mt-14 border-t border-black/40 bg-bar text-on-bar-2">
-      <div
-        class="mx-auto flex max-w-[1120px] flex-col gap-2 px-4 py-6 text-[12px] sm:flex-row sm:items-center sm:justify-between sm:px-6"
-      >
-        <p class="font-bold uppercase tracking-[0.1em] text-on-bar">OT Workbench</p>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p class="brand-sm"><img src="/workbench-icon.svg" alt="" width="18" height="18" />Operational Technology <span class="by">Built by Thiago Mikail</span></p>
         <p>PetriPLC writes process logic, not safety logic. Emergency stops and guarding stay in the safety circuit.</p>
       </div>
     </footer>
