@@ -6,6 +6,7 @@ Tools for operational-technology engineers, on one site. The home page at `/` li
 - **PetriPLC** at `/petri/` — describe a machine, simulate its Petri net, generate IEC 61131-3 code ([below](#petriplc--petri)).
 - **Yield** at `/yield/` — furnace energy and regenerative-combustion diagnostics ([below](#yield--yield)).
 - **Mercado** at `/mercado/` — weekly trade ideas with their sources, scored against the S&P 500 ([below](#mercado--mercado)).
+- **Casos de IA da turma** at `/ia/` — AI use cases from Unifei alumni in the US, collected for the 13 Jan 2027 conversation ([below](#casos-de-ia-da-turma--ia)).
 
 All the pages share one look (`src/theme.css`), in the spirit of an industrial HMI (ISA-101): gray surfaces,
 square corners, a dark title bar, and color only where it means something (blue for selected, green, amber
@@ -245,3 +246,28 @@ MIT
 ---
 
 **OT Workbench** — tools for the people who keep plants running.
+
+## Casos de IA da turma — `/ia/`
+
+A page for a WhatsApp group of Unifei engineering alumni living in the US. Each person writes, in their own words,
+how they use AI; Gemini proposes a classification; the person corrects it and pins the case to the board. On
+11 Jan 2027 the organizer generates a synthesis (recurring themes, the boldest cases, who should talk to whom, a
+90-minute agenda) that becomes slides and a PDF for the conversation on 13 Jan 2027. Its own look, a drawing sheet
+on vellum, is documented in `DESIGN.md`; product facts are in `PRODUCT.md`.
+
+- **Classification**: context (personal / work / both), area, BCG level (Deploy, Reshape, Invent), scale (me /
+  team / company / customers), maturity, tools (each separated into name, maker, model only if stated, and kind), result only if the person stated one, and whether they will talk
+  about it. The model proposes; nothing is saved until the person confirms.
+- **Access**: a group code (`IA_CODIGO`) in the link, `/ia/?c=<code>`; the page stores it and clears it from the
+  address bar. The organizer opens `/ia/?admin=<IA_ADMIN>` once to get the synthesis button. Anonymous by default;
+  no IP, e-mail or tracking cookie is stored.
+- **Data**: schema `ia` (tables `casos`, `sinteses`) in Bancada's Supabase Postgres, outside the `public` schema
+  that Bancada's Prisma syncs, reached by `api/ia.ts` through `IA_DATABASE_URL`. Gemini runs only in that function
+  (`GOOGLE_API_KEY` or the existing `VITE_GOOGLE_API_KEY`), with per-visitor and global limits.
+- **Tools board**: a second board under the cases ranks the tools, makers, kinds and stated models; picking a
+  tool filters the cases board. Tools are stored in `ia.casos.ferramentas_det` (jsonb); older rows are rebuilt
+  from the plain `ferramentas` names through a catalog in `api/ia.ts`.
+- **Local**: `npm run dev` serves `/api/ia` through `scripts/ia-api-dev.mjs`, reading `.env.local`.
+- **Tests**: `npm run test:ia` (the function, with fakes) and `npm run test:ia:e2e` (the built page in Chrome).
+- **PDF and slides**: "Baixar PDF" prints the synthesis on A4; "Apresentar" opens 16:9 slides, and "PDF dos slides"
+  prints them one per page.

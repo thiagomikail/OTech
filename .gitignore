@@ -29,3 +29,6 @@ Thumbs.db
 
 # Data files (large, not needed for runtime)
 *.xlsx
+
+# Impeccable: capturas de revisão (locais)
+.impeccable/review/

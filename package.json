@@ -12,7 +12,9 @@
     "test:petri:e2e": "vite build && node tests/petri/e2e.mjs",
     "test:yield:e2e": "vite build && node tests/yield/smoke.mjs",
     "test:mercado": "tsx tests/mercado/desfecho.test.ts && tsx tests/mercado/api.test.ts",
-    "test:mercado:e2e": "vite build && node tests/mercado/smoke.mjs"
+    "test:mercado:e2e": "vite build && node tests/mercado/smoke.mjs",
+    "test:ia": "tsx tests/ia/api.test.ts",
+    "test:ia:e2e": "vite build && node tests/ia/smoke.mjs"
   },
   "dependencies": {
     "@dagrejs/dagre": "^1.1.8",
@@ -21,6 +23,7 @@
     "framer-motion": "^10.18.0",
     "lucide-react": "^0.474.0",
     "mammoth": "^1.6.0",
+    "postgres": "^3.4.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.15.4",

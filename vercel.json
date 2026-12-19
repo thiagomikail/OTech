@@ -1,9 +1,28 @@
 {
   "rewrites": [
-    { "source": "/fmea", "destination": "/fmea/index.html" },
-    { "source": "/petri", "destination": "/petri/index.html" },
-    { "source": "/yield", "destination": "/yield/index.html" },
-    { "source": "/mercado", "destination": "/mercado/index.html" },
-    { "source": "/mercado/ajuda", "destination": "/mercado/ajuda/index.html" }
+    {
+      "source": "/fmea",
+      "destination": "/fmea/index.html"
+    },
+    {
+      "source": "/petri",
+      "destination": "/petri/index.html"
+    },
+    {
+      "source": "/yield",
+      "destination": "/yield/index.html"
+    },
+    {
+      "source": "/mercado",
+      "destination": "/mercado/index.html"
+    },
+    {
+      "source": "/mercado/ajuda",
+      "destination": "/mercado/ajuda/index.html"
+    },
+    {
+      "source": "/ia",
+      "destination": "/ia/index.html"
+    }
   ]
 }

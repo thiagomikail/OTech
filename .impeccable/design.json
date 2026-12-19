@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T23:42:33.561784+00:00",
+  "title": "Design System: Casos de IA da turma (/ia/)",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#111416",
+        "tonalRamp": [
+          "#111416",
+          "#22292d",
+          "#343c41",
+          "#535d63",
+          "#7a848a",
+          "#a3acb0",
+          "#cfd6d8",
+          "#eef1f2"
+        ]
+      },
+      "revision-red": {
+        "role": "primary",
+        "displayName": "Revision Red",
+        "canonical": "#c8221b",
+        "tonalRamp": [
+          "#3b0a08",
+          "#6b130f",
+          "#9a1b15",
+          "#c8221b",
+          "#e0554e",
+          "#ec8984",
+          "#f5bdba",
+          "#fbe6e5"
+        ]
+      },
+      "vegetal": {
+        "role": "neutral",
+        "displayName": "Vegetal",
+        "canonical": "#eaf0ee",
+        "tonalRamp": [
+          "#1f2624",
+          "#3a4643",
+          "#5a6a66",
+          "#7f908b",
+          "#a6b5b1",
+          "#c8d3d0",
+          "#e1e9e6",
+          "#f4f7f6"
+        ]
+      },
+      "note-work": {
+        "role": "tertiary",
+        "displayName": "Work Yellow",
+        "canonical": "#ffe36e",
+        "tonalRamp": [
+          "#3d3305",
+          "#6e5c0a",
+          "#a38a12",
+          "#d6b625",
+          "#ffe36e",
+          "#ffeb98",
+          "#fff3c2",
+          "#fffaeb"
+        ]
+      },
+      "note-personal": {
+        "role": "tertiary",
+        "displayName": "Personal Green",
+        "canonical": "#bfe3c6"
+      },
+      "note-both": {
+        "role": "tertiary",
+        "displayName": "Both Orange",
+        "canonical": "#ffb08a"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Sheet titles only."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Title block and table cell labels."
+      },
+      "field-title": {
+        "displayName": "Field title",
+        "purpose": "Section heads with an ink rule beneath."
+      }
+    },
+    "shadows": [
+      {
+        "name": "note",
+        "value": "0 1px 1px rgb(17 20 22 / 0.14), 0 7px 12px -5px rgb(17 20 22 / 0.32)",
+        "purpose": "A note taped on the sheet."
+      },
+      {
+        "name": "note-lift",
+        "value": "0 1px 1px rgb(17 20 22 / 0.14), 0 14px 20px -8px rgb(17 20 22 / 0.38)",
+        "purpose": "A note lifted on hover."
+      },
+      {
+        "name": "sheet",
+        "value": "0 2px 4px rgb(17 20 22 / 0.1), 0 24px 48px -24px rgb(17 20 22 / 0.35)",
+        "purpose": "The sheet on the desk."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition."
+      },
+      {
+        "name": "pin",
+        "value": "760ms",
+        "purpose": "A new note drops onto the sheet."
+      },
+      {
+        "name": "revision-cloud",
+        "value": "1100ms after 700ms",
+        "purpose": "The red cloud draws around a new note."
+      },
+      {
+        "name": "mark-entrance",
+        "value": "gear 1100ms spin-up; bolt fall 390ms after 760ms",
+        "purpose": "Unifei mark on load: the gear settles, the bolt strikes."
+      },
+      {
+        "name": "mark-index",
+        "value": "45deg in 560ms, strike after 320ms",
+        "purpose": "A case was pinned: the gear advances one tooth."
+      },
+      {
+        "name": "mark-idle",
+        "value": "360deg / 90s linear, only while on screen",
+        "purpose": "The gear keeps turning."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "single-column",
+        "value": "1100px"
+      },
+      {
+        "name": "phone",
+        "value": "720px"
+      }
+    ],
+    "northStar": "A Prancha da Turma",
+    "keyCharacteristics": [
+      "Cool vellum ground with a 24px minor and 120px major drafting grid.",
+      "Ink-black linework: 2px for borders that frame, 1px for cells, dashed for scale divisions.",
+      "Archivo at narrow width, uppercase, for every drafting label and heading; normal width for reading.",
+      "Square corners everywhere except balloons.",
+      "Sticky notes are the only lifted objects; everything else lies flat on the sheet."
+    ],
+    "rules": [
+      {
+        "section": "Colors",
+        "text": "**The Revision Rule.** Red is the drafter's revision pen: it marks what changed (a new case, an error), and appears nowhere decorative."
+      },
+      {
+        "section": "Colors",
+        "text": "**The Field of Color Rule.** Color lives in whole notes, never in thin accents on gray."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action of a step.",
+      "html": "<button class=\"ds-btn\">Gerar carimbo</button>",
+      "css": ".ds-btn{background:#111416;color:#eaf0ee;border:2px solid #111416;padding:14px 22px;min-height:52px;font:700 16px Archivo,sans-serif;font-variation-settings:'wdth' 84;text-transform:uppercase;letter-spacing:.05em;border-radius:0;cursor:pointer}.ds-btn:hover{background:#2b3337}.ds-btn:focus-visible{outline:2.5px solid #111416;outline-offset:3px}.ds-btn:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Segment",
+      "kind": "chip",
+      "refersTo": "segment-active",
+      "description": "One choice of a set.",
+      "html": "<span class=\"ds-seg\">Deploy</span><span class=\"ds-seg ds-on\">Reshape</span>",
+      "css": ".ds-seg{display:inline-flex;align-items:center;min-height:40px;padding:7px 12px;border:1.5px solid #111416;font:560 15px Archivo,sans-serif;margin-right:6px;cursor:pointer}.ds-seg:hover{background:#fbfdfc}.ds-on{background:#111416;color:#eaf0ee}"
+    },
+    {
+      "name": "Sticky note",
+      "kind": "custom",
+      "refersTo": "note-work",
+      "description": "One case on the board.",
+      "html": "<div class=\"ds-nota\"><i class=\"ds-fita\"></i><span class=\"ds-balao\">7</span><small>Manutenção</small><b>Agente de ordens do SAP</b></div>",
+      "css": ".ds-nota{position:relative;width:158px;padding:22px 12px 12px;background:#ffe36e;color:#111416;box-shadow:0 1px 1px rgb(17 20 22/.14),0 7px 12px -5px rgb(17 20 22/.32);transform:rotate(-1.4deg);font-family:Archivo,sans-serif;display:flex;flex-direction:column;gap:6px}.ds-nota:hover{transform:translateY(-3px)}.ds-fita{position:absolute;top:-9px;left:50%;width:62px;height:18px;margin-left:-31px;background:rgb(219 201 156/.88);transform:rotate(-4deg)}.ds-balao{position:absolute;top:-12px;right:-10px;display:grid;place-items:center;min-width:26px;height:26px;border:1.5px solid #111416;border-radius:13px;background:#eaf0ee;font-size:12.5px;font-weight:700}.ds-nota small{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.72}.ds-nota b{font-size:15px;font-weight:620;line-height:1.25}"
+    },
+    {
+      "name": "Title block",
+      "kind": "custom",
+      "refersTo": "title-block-cell",
+      "description": "Totals of the sheet; also the correction form.",
+      "html": "<div class=\"ds-carimbo\"><div><span>Casos</span><b>12</b></div><div><span>Revisão</span><b>13 jan 2027</b></div></div>",
+      "css": ".ds-carimbo{display:grid;grid-template-columns:1fr 1fr;border:2px solid #111416;background:#eaf0ee;font-family:Archivo,sans-serif}.ds-carimbo div{padding:6px 10px 8px;border-right:1px solid #111416}.ds-carimbo span{display:block;font-size:10.5px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:#535d63}.ds-carimbo b{font-size:16px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Prancha da Turma"
+  }
+}
